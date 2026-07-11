@@ -5,10 +5,11 @@ import { Menu, X, Languages, DraftingCompass, Palette } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../context/ThemeContext';
 import { VDBLogo } from './VDBLogo';
+import { playSound } from '../lib/audio';
 
 const Navbar = () => {
   const { t, i18n } = useTranslation();
-  const { mode, toggleMode } = useTheme();
+  const { mode, toggleMode, setThemeMode } = useTheme();
   const [isOpen, setIsOpen] = React.useState(false);
   const location = useLocation();
 
@@ -91,27 +92,84 @@ const Navbar = () => {
 
       <div className="flex items-center gap-4">
         <button
-          onClick={toggleLanguage}
-          className="flex items-center gap-2 px-3 py-1 border-2 border-black bg-white hover:bg-bauhaus-blue hover:text-white transition-all font-bold text-xs uppercase"
+          onClick={() => {
+            playSound('click');
+            toggleLanguage();
+          }}
+          className="flex items-center gap-2 px-3 py-1 border-2 border-black bg-white dark:bg-stone-800 hover:bg-bauhaus-blue hover:text-white dark:hover:bg-bauhaus-blue transition-all font-bold text-xs uppercase dark:text-white"
           title="Toggle Language"
         >
           <Languages size={14} />
           {i18n.language.toUpperCase()}
         </button>
 
+        {/* Desktop Segmented Theme Switch */}
+        <div className="hidden xl:flex items-center border-2 border-black bg-white dark:bg-stone-800 overflow-hidden">
+          <button
+            onClick={() => setThemeMode('bauhaus')}
+            className={`px-3 py-1 font-black text-[10px] uppercase transition-all border-r-2 border-black ${
+              mode === 'bauhaus'
+                ? 'bg-bauhaus-yellow text-black'
+                : 'bg-white dark:bg-stone-800 text-black dark:text-white hover:bg-gray-100 dark:hover:bg-stone-700'
+            }`}
+          >
+            LIGHT
+          </button>
+          <button
+            onClick={() => setThemeMode('bauhaus-dark')}
+            className={`px-3 py-1 font-black text-[10px] uppercase transition-all border-r-2 border-black ${
+              mode === 'bauhaus-dark'
+                ? 'bg-bauhaus-blue text-white font-extrabold'
+                : 'bg-white dark:bg-stone-800 text-black dark:text-white hover:bg-gray-100 dark:hover:bg-stone-700'
+            }`}
+          >
+            DARK
+          </button>
+          <button
+            onClick={() => setThemeMode('draft')}
+            className={`px-3 py-1 font-black text-[10px] uppercase transition-all ${
+              mode === 'draft'
+                ? 'bg-black text-white'
+                : 'bg-white dark:bg-stone-800 text-black dark:text-white hover:bg-gray-100 dark:hover:bg-stone-700'
+            }`}
+          >
+            DRAFT
+          </button>
+        </div>
+
+        {/* Medium/Mobile Toggle Cycler */}
         <button
           onClick={toggleMode}
-          className={`flex items-center gap-2 px-3 py-1 border-2 border-black transition-all font-bold text-xs uppercase ${
-            mode === 'draft' ? 'bg-black text-white' : 'bg-white text-black hover:bg-bauhaus-yellow'
+          className={`xl:hidden flex items-center gap-2 px-3 py-1 border-2 border-black transition-all font-bold text-xs uppercase ${
+            mode === 'draft'
+              ? 'bg-black text-white'
+              : mode === 'bauhaus-dark'
+              ? 'bg-bauhaus-blue text-white'
+              : 'bg-white text-black hover:bg-bauhaus-yellow dark:bg-stone-800 dark:text-white'
           }`}
-          title={mode === 'draft' ? 'Switch to Bauhaus' : 'Switch to Draft'}
+          title={`Switch Theme (Current: ${mode})`}
         >
-          {mode === 'draft' ? <Palette size={14} /> : <DraftingCompass size={14} />}
-          {mode === 'draft' ? 'Bauhaus' : 'Draft'}
+          {mode === 'draft' ? (
+            <>
+              <DraftingCompass size={14} />
+              <span>Draft</span>
+            </>
+          ) : mode === 'bauhaus-dark' ? (
+            <>
+              <Palette size={14} className="text-bauhaus-yellow" />
+              <span>Dark</span>
+            </>
+          ) : (
+            <>
+              <Palette size={14} className="text-bauhaus-red" />
+              <span>Light</span>
+            </>
+          )}
         </button>
 
         <Link 
           to="/contact" 
+          onClick={() => playSound('click')}
           className="hidden sm:block bg-bauhaus-red text-white px-6 py-2 border-2 border-black uppercase font-bold hard-shadow hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all active:translate-x-1 active:translate-y-1 active:shadow-none"
         >
           {t('common.contactMe')}
@@ -119,7 +177,10 @@ const Navbar = () => {
         
         {/* Mobile menu button */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => {
+            playSound('click');
+            setIsOpen(!isOpen);
+          }}
           className="md:hidden p-2 border-2 border-black bg-bauhaus-yellow hard-shadow active:shadow-none active:translate-x-0.5 active:translate-y-0.5"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}

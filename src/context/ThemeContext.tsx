@@ -1,10 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { playSound } from '../lib/audio';
 
-type ThemeMode = 'bauhaus' | 'draft';
+export type ThemeMode = 'bauhaus' | 'bauhaus-dark' | 'draft';
 
 interface ThemeContextType {
   mode: ThemeMode;
   toggleMode: () => void;
+  setThemeMode: (mode: ThemeMode) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -17,19 +19,36 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     localStorage.setItem('portfolio-theme', mode);
+    
+    // Manage class lists for modes
     if (mode === 'draft') {
       document.body.classList.add('draft-mode');
+      document.documentElement.classList.remove('dark');
+    } else if (mode === 'bauhaus-dark') {
+      document.body.classList.remove('draft-mode');
+      document.documentElement.classList.add('dark');
     } else {
       document.body.classList.remove('draft-mode');
+      document.documentElement.classList.remove('dark');
     }
   }, [mode]);
 
   const toggleMode = () => {
-    setMode(prev => prev === 'bauhaus' ? 'draft' : 'bauhaus');
+    playSound('switch');
+    setMode(prev => {
+      if (prev === 'bauhaus') return 'bauhaus-dark';
+      if (prev === 'bauhaus-dark') return 'draft';
+      return 'bauhaus';
+    });
+  };
+
+  const setThemeMode = (newMode: ThemeMode) => {
+    playSound('click');
+    setMode(newMode);
   };
 
   return (
-    <ThemeContext.Provider value={{ mode, toggleMode }}>
+    <ThemeContext.Provider value={{ mode, toggleMode, setThemeMode }}>
       {children}
     </ThemeContext.Provider>
   );

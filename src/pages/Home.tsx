@@ -9,6 +9,7 @@ import { BauhausGraphic } from '../components/BauhausGraphic';
 import { WWELogo } from '../components/WWELogo';
 import { ThreeScene } from '../components/ThreeScene';
 import { VDBLogo } from '../components/VDBLogo';
+import { TelemetryPanel } from '../components/TelemetryPanel';
 
 const Home = () => {
   const featuredProjects = PROJECTS.slice(0, 3);
@@ -77,6 +78,33 @@ const Home = () => {
             <div className="w-4 h-4 bg-bauhaus-red border-2 border-black"></div>
             <div className="w-4 h-4 bg-bauhaus-blue border-2 border-black"></div>
             <div className="w-4 h-4 bg-bauhaus-yellow border-2 border-black"></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Real-time Diagnostics Protocol */}
+      <section className="mb-xl grid grid-cols-1 lg:grid-cols-12 gap-md items-stretch">
+        <div className="lg:col-span-5 flex flex-col justify-between">
+          <TelemetryPanel />
+        </div>
+        <div className="lg:col-span-7 flex flex-col justify-center border-4 border-black dark:border-white p-8 bg-bauhaus-blue dark:bg-stone-800 text-white dark:text-white hard-shadow relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-bauhaus-yellow -mr-24 -mt-24 rounded-full mix-blend-difference group-hover:scale-110 transition-transform duration-500"></div>
+          <h3 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-4 leading-none text-white">
+            FORM FOLLOWS FUNCTION
+          </h3>
+          <p className="text-base font-bold uppercase tracking-widest opacity-80 mb-6 text-bauhaus-yellow dark:text-bauhaus-yellow">
+            AESTHETIC PROTOCOL: BAUHAUS BRUTALISM
+          </p>
+          <p className="text-lg leading-relaxed mb-6 opacity-90 text-white">
+            Design is not decoration. It is structural integrity, performance efficiency, and raw human sensory response. This ecosystem is engineered using rigid layout grids, primary colors, tactile audio synthesis, and autonomous generative intelligence.
+          </p>
+          <div className="flex gap-4">
+            <Link 
+              to="/neurallab"
+              className="bg-white text-black px-6 py-3 border-2 border-black font-black uppercase text-xs tracking-wider hover:bg-bauhaus-yellow transition-all"
+            >
+              INITIALIZE NEURAL LAB
+            </Link>
           </div>
         </div>
       </section>

@@ -4,6 +4,7 @@ import { EXPERIENCE } from '../constants';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Cpu, Network, Zap, Terminal } from 'lucide-react';
+import { MediaGallery } from '../components/MediaGallery';
 
 const Experience = () => {
   const { t } = useTranslation();
@@ -109,6 +110,11 @@ const Experience = () => {
             );
           })}
         </div>
+      </section>
+
+      {/* Interactive Graphic & Media Gallery Exhibition */}
+      <section className="mt-40">
+        <MediaGallery />
       </section>
 
       {/* Assembly Animation placeholder */}
