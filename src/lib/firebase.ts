@@ -8,7 +8,7 @@ import { getMessaging, getToken, onMessage } from 'firebase/messaging';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = getFirestore(app, (firebaseConfig as any).firestoreDatabaseId || 'ai-studio-07df5cb2-3923-4d73-bc6c-44543e49350c');
 export const auth = getAuth(app);
 export const storage = getStorage(app);
 export const remoteConfig = getRemoteConfig(app);
@@ -16,11 +16,15 @@ export const messaging = typeof window !== 'undefined' ? getMessaging(app) : nul
 
 // App Check (Security)
 if (typeof window !== 'undefined') {
-  // Replace with your actual reCAPTCHA site key in production
-  initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider('6Lc7o_8qAAAAAMkY7e-m_kUXm2C9z-T3p-_qE_f-'), 
-    isTokenAutoRefreshEnabled: true
-  });
+  try {
+    initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider('6Lc7o_8qAAAAAMkY7e-m_kUXm2C9z-T3p-_qE_f-'), 
+      isTokenAutoRefreshEnabled: true
+    });
+  } catch (err) {
+    // AppCheck optional during dev/preview
+    console.debug("AppCheck initialization notice:", err);
+  }
 }
 
 // Remote Config Setup
@@ -31,10 +35,98 @@ remoteConfig.defaultConfig = {
   "welcome_message": "Welcome to Bauhaus Lab"
 };
 
-export const googleProvider = new GoogleAuthProvider();
+export const WORKSPACE_DOCS_SCOPES = [
+  'https://www.googleapis.com/auth/documents',
+  'https://www.googleapis.com/auth/documents.readonly'
+];
 
-export const loginWithGoogle = () => signInWithPopup(auth, googleProvider);
-export const logout = () => signOut(auth);
+export const WORKSPACE_DRIVE_SCOPES = [
+  'https://www.googleapis.com/auth/drive',
+  'https://www.googleapis.com/auth/drive.activity',
+  'https://www.googleapis.com/auth/drive.activity.readonly',
+  'https://www.googleapis.com/auth/drive.appdata',
+  'https://www.googleapis.com/auth/drive.apps.readonly',
+  'https://www.googleapis.com/auth/drive.file',
+  'https://www.googleapis.com/auth/drive.install',
+  'https://www.googleapis.com/auth/drive.meet.readonly',
+  'https://www.googleapis.com/auth/drive.metadata',
+  'https://www.googleapis.com/auth/drive.metadata.readonly',
+  'https://www.googleapis.com/auth/drive.photos.readonly',
+  'https://www.googleapis.com/auth/drive.readonly',
+  'https://www.googleapis.com/auth/drive.scripts'
+];
+
+export const ALL_WORKSPACE_SCOPES = [
+  ...WORKSPACE_DOCS_SCOPES,
+  ...WORKSPACE_DRIVE_SCOPES
+];
+
+export const googleProvider = new GoogleAuthProvider();
+ALL_WORKSPACE_SCOPES.forEach(scope => {
+  googleProvider.addScope(scope);
+});
+
+// Flag to indicate if we are in the middle of a sign-in flow
+let isSigningIn = false;
+// Cache the access token in memory (Never store in localStorage / sessionStorage)
+let cachedAccessToken: string | null = null;
+
+export const initAuth = (
+  onAuthSuccess?: (user: any, token: string) => void,
+  onAuthFailure?: () => void
+) => {
+  return auth.onAuthStateChanged(async (user) => {
+    if (user) {
+      if (cachedAccessToken) {
+        if (onAuthSuccess) onAuthSuccess(user, cachedAccessToken);
+      } else if (!isSigningIn) {
+        cachedAccessToken = null;
+        if (onAuthFailure) onAuthFailure();
+      }
+    } else {
+      cachedAccessToken = null;
+      if (onAuthFailure) onAuthFailure();
+    }
+  });
+};
+
+export const googleSignIn = async () => {
+  try {
+    isSigningIn = true;
+    const result = await signInWithPopup(auth, googleProvider);
+    const credential = GoogleAuthProvider.credentialFromResult(result);
+    if (!credential?.accessToken) {
+      console.warn('No OAuth access token in credential result');
+    } else {
+      cachedAccessToken = credential.accessToken;
+    }
+
+    return { 
+      user: result.user, 
+      accessToken: cachedAccessToken || '' 
+    };
+  } catch (error: any) {
+    console.error('Sign in error:', error);
+    throw error;
+  } finally {
+    isSigningIn = false;
+  }
+};
+
+export const loginWithGoogle = googleSignIn;
+
+export const getAccessToken = async (): Promise<string | null> => {
+  return cachedAccessToken;
+};
+
+export const setCachedAccessToken = (token: string | null) => {
+  cachedAccessToken = token;
+};
+
+export const logout = async () => {
+  await signOut(auth);
+  cachedAccessToken = null;
+};
 
 // Validation check
 async function testConnection() {

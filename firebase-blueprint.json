@@ -131,6 +131,39 @@
         "referrer": { "type": "string" }
       },
       "required": ["pagePath", "pageTitle", "timestamp", "sessionId", "referrer"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User profile with saved preferences and starred projects",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "starredProjects": { "type": "array", "items": { "type": "string" } },
+        "customNotes": { "type": "string" },
+        "themePreference": { "type": "string" },
+        "localePreference": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "UserChatSession": {
+      "title": "User Chat Session",
+      "description": "Multi-turn Gemini chat session history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "role": { "type": "string" },
+        "model": { "type": "string" },
+        "messages": { "type": "array", "items": { "type": "object" } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "messages"]
     }
   },
   "firestore": {
@@ -177,6 +210,14 @@
     "/admins/{uid}": {
       "schema": { "type": "object", "properties": { "role": { "type": "string" } } },
       "description": "Admin users"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Authenticated user profile and persistent state"
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": "UserChatSession",
+      "description": "User multi-turn conversation logs"
     }
   }
 }

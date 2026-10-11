@@ -110,7 +110,8 @@ const Playground = () => {
 
     try {
       const response = await getCodyResponse(chatInput);
-      const assistantMessage: Message = { role: 'assistant', content: response || '', timestamp: new Date() };
+      const text = typeof response === 'string' ? response : response.content;
+      const assistantMessage: Message = { role: 'assistant', content: text || '', timestamp: new Date() };
       setMessages(prev => [...prev, assistantMessage]);
     } catch (err) {
       console.error(err);

@@ -165,5 +165,14 @@ service cloud.firestore {
       allow create: if isSignedIn() && isValidId(entryId) && isValidGuestbookEntry(incoming());
       allow update, delete: if isAdmin() || isOwner(existing().userId);
     }
+
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) || isAdmin();
+
+      match /chats/{chatId} {
+        allow read, write: if isOwner(userId) || isAdmin();
+      }
+    }
   }
 }

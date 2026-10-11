@@ -42,6 +42,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Never intercept or cache Vite development assets, node_modules, HMR, or backend APIs
+  if (
+    url.pathname.startsWith('/@') ||
+    url.pathname.startsWith('/node_modules') ||
+    url.pathname.startsWith('/src') ||
+    url.pathname.startsWith('/api') ||
+    url.searchParams.has('v') ||
+    url.searchParams.has('t')
+  ) {
+    return;
+  }
+
   // Handle SPA routing navigation requests by serving index.html if network is offline
   if (request.mode === 'navigate') {
     event.respondWith(

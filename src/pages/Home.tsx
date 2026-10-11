@@ -10,6 +10,7 @@ import { WWELogo } from '../components/WWELogo';
 import { ThreeScene } from '../components/ThreeScene';
 import { VDBLogo } from '../components/VDBLogo';
 import { TelemetryPanel } from '../components/TelemetryPanel';
+import { SearchGroundingWidget } from '../components/SearchGroundingWidget';
 
 const Home = () => {
   const featuredProjects = PROJECTS.slice(0, 3);
@@ -148,6 +149,11 @@ const Home = () => {
             </motion.article>
           ))}
         </div>
+      </section>
+
+      {/* Real-time Google Search Grounding Protocol */}
+      <section className="mb-xl">
+        <SearchGroundingWidget />
       </section>
 
       {/* Stats Section */}

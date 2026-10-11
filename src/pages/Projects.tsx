@@ -5,9 +5,11 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Star, ArrowRight, Github, ExternalLink, GitBranch, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSEO } from '../hooks/useSEO';
+import { useAuth } from '../context/AuthContext';
 
 const Projects = () => {
   const { t } = useTranslation();
+  const { user, userProfile, toggleStarProject } = useAuth();
   const [filter, setFilter] = React.useState('ALL');
   const [repos, setRepos] = useState<any[]>([]);
   const [reposLoading, setReposLoading] = useState(true);
@@ -84,10 +86,27 @@ const Projects = () => {
                 transition={{ duration: 0.3 }}
                 className={`${isLarge ? 'md:col-span-8' : 'md:col-span-4'} group relative bg-white border-4 border-black hard-shadow overflow-hidden flex flex-col`}
               >
-                {/* Top Badge */}
-                <div className={`absolute top-0 right-0 w-16 h-16 z-10 flex items-center justify-center ${index % 2 === 0 ? 'bg-bauhaus-red' : 'bg-bauhaus-blue'}`}>
-                  <Star className="text-white fill-current" size={24} />
-                </div>
+                {/* Interactive Star / Bookmark to Firestore */}
+                {(() => {
+                  const isStarred = userProfile?.starredProjects?.includes(project.id) || false;
+                  return (
+                    <button 
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleStarProject(project.id);
+                      }}
+                      className={`absolute top-0 right-0 w-16 h-16 z-20 flex items-center justify-center transition-all ${
+                        isStarred 
+                          ? 'bg-bauhaus-yellow text-black' 
+                          : index % 2 === 0 ? 'bg-bauhaus-red text-white' : 'bg-bauhaus-blue text-white'
+                      } hover:scale-105 cursor-pointer`}
+                      title={isStarred ? "Dự án đã lưu trên Firestore (Nhấn để hủy)" : "Lưu dự án này vào hồ sơ Firestore"}
+                    >
+                      <Star className={`${isStarred ? 'text-black fill-current' : 'text-white fill-current'}`} size={24} />
+                    </button>
+                  );
+                })()}
 
                 {/* Image Container */}
                 <div className={`${isLarge ? 'h-[250px] sm:h-[450px]' : 'h-[200px] sm:h-[300px]'} overflow-hidden border-b-4 border-black relative`}>

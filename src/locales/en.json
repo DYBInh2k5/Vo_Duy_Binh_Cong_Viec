@@ -10,6 +10,8 @@
     "capabilities": "Capabilities",
     "playground": "Playground",
     "neuralLab": "Neural Lab",
+    "drive": "Google Drive",
+    "docs": "Google Docs",
     "dashboard": "Dashboard",
     "guestbook": "Guestbook",
     "rubik": "Rubik's Cube",

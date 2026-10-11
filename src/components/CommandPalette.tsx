@@ -193,6 +193,22 @@ export const CommandPalette: React.FC = () => {
       },
       icon: <Sparkles size={14} className="text-bauhaus-yellow" />
     },
+    {
+      id: 'nav-google-docs',
+      category: 'WORKSPACE INTEGRATION',
+      title: '14. Google Docs Studio [Quản Lý & Xuất Google Docs]',
+      description: 'Inspect document ASTs, generate architectural dossiers, and publish structural briefs',
+      action: () => navigate('/docs'),
+      icon: <Terminal size={14} className="text-bauhaus-blue" />
+    },
+    {
+      id: 'nav-google-drive',
+      category: 'WORKSPACE INTEGRATION',
+      title: '15. Google Drive Vault [Kho Lưu Trữ Google Drive]',
+      description: 'Manage files, folders, and export cloud repositories in Google Drive',
+      action: () => navigate('/drive'),
+      icon: <Terminal size={14} className="text-bauhaus-yellow" />
+    },
 
     // System Utilities
     {

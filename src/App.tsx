@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import { CustomCursor } from './components/CustomCursor';
 import { BackgroundDynamics } from './components/BackgroundDynamics';
 import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider } from './context/AuthContext';
 import { useRemoteConfig } from './hooks/useRemoteConfig';
 import { AlertTriangle } from 'lucide-react';
 import PushNotificationManager from './components/PushNotificationManager';
@@ -32,6 +33,8 @@ const Guestbook = React.lazy(() => import('./pages/Guestbook'));
 const Rubik = React.lazy(() => import('./pages/Rubik'));
 const ProjectDetail = React.lazy(() => import('./pages/ProjectDetail'));
 const NeuralLab = React.lazy(() => import('./pages/NeuralLab'));
+const GoogleDrive = React.lazy(() => import('./pages/GoogleDrive'));
+const GoogleDocs = React.lazy(() => import('./pages/GoogleDocs'));
 const AIAssistant = React.lazy(() => import('./components/AIAssistant'));
 
 function App() {
@@ -52,7 +55,8 @@ function App() {
 
   return (
     <ThemeProvider>
-      <Router>
+      <AuthProvider>
+        <Router>
         <AnalyticsTracker />
         <CustomCursor />
         <BackgroundDynamics />
@@ -78,6 +82,8 @@ function App() {
               <Route path="/guestbook" element={<Guestbook />} />
               <Route path="/rubik" element={<Rubik />} />
               <Route path="/neurallab" element={<NeuralLab />} />
+              <Route path="/drive" element={<GoogleDrive />} />
+              <Route path="/docs" element={<GoogleDocs />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/dashboard" element={<Dashboard />} />
             </Routes>
@@ -90,7 +96,8 @@ function App() {
           <CommandPalette />
         </Suspense>
       </div>
-    </Router>
+      </Router>
+      </AuthProvider>
     </ThemeProvider>
   );
 }
