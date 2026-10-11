@@ -95,7 +95,9 @@ const Navbar: React.FC = () => {
           links: [
             { name: t('nav.neuralLab'), path: '/neurallab', badge: 'AI' },
             { name: t('nav.drive') || 'Google Drive', path: '/drive', badge: 'VAULT' },
-            { name: t('nav.docs') || 'Google Docs', path: '/docs', badge: 'DOCS' }
+            { name: t('nav.docs') || 'Google Docs', path: '/docs', badge: 'DOCS' },
+            { name: t('nav.sheets') || 'Google Sheets', path: '/sheets', badge: 'SHEETS' },
+            { name: t('nav.gmail') || 'Gmail Dispatch', path: '/gmail', badge: 'GMAIL' }
           ]
         },
         {

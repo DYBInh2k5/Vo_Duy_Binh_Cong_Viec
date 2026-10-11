@@ -209,6 +209,22 @@ export const CommandPalette: React.FC = () => {
       action: () => navigate('/drive'),
       icon: <Terminal size={14} className="text-bauhaus-yellow" />
     },
+    {
+      id: 'nav-google-sheets',
+      category: 'WORKSPACE INTEGRATION',
+      title: '16. Google Sheets Matrix [Ma Trận Dữ Liệu Google Sheets]',
+      description: 'Inspect spreadsheets, export project & skill matrices, and append live ledger rows',
+      action: () => navigate('/sheets'),
+      icon: <Terminal size={14} className="text-emerald-500" />
+    },
+    {
+      id: 'nav-google-gmail',
+      category: 'WORKSPACE INTEGRATION',
+      title: '17. Gmail Dispatch Station [Trạm Thư & Gửi Email Gmail]',
+      description: 'Browse inbox messages, inspect email threads, and dispatch verified transmissions',
+      action: () => navigate('/gmail'),
+      icon: <Terminal size={14} className="text-bauhaus-red" />
+    },
 
     // System Utilities
     {

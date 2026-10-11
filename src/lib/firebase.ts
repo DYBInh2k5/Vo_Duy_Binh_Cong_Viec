@@ -56,9 +56,33 @@ export const WORKSPACE_DRIVE_SCOPES = [
   'https://www.googleapis.com/auth/drive.scripts'
 ];
 
+export const WORKSPACE_SHEETS_SCOPES = [
+  'https://www.googleapis.com/auth/spreadsheets',
+  'https://www.googleapis.com/auth/spreadsheets.readonly'
+];
+
+export const WORKSPACE_GMAIL_SCOPES = [
+  'https://mail.google.com/',
+  'https://www.googleapis.com/auth/gmail.addons.current.action.compose',
+  'https://www.googleapis.com/auth/gmail.addons.current.message.action',
+  'https://www.googleapis.com/auth/gmail.addons.current.message.metadata',
+  'https://www.googleapis.com/auth/gmail.addons.current.message.readonly',
+  'https://www.googleapis.com/auth/gmail.compose',
+  'https://www.googleapis.com/auth/gmail.insert',
+  'https://www.googleapis.com/auth/gmail.labels',
+  'https://www.googleapis.com/auth/gmail.metadata',
+  'https://www.googleapis.com/auth/gmail.modify',
+  'https://www.googleapis.com/auth/gmail.readonly',
+  'https://www.googleapis.com/auth/gmail.send',
+  'https://www.googleapis.com/auth/gmail.settings.basic',
+  'https://www.googleapis.com/auth/gmail.settings.sharing'
+];
+
 export const ALL_WORKSPACE_SCOPES = [
   ...WORKSPACE_DOCS_SCOPES,
-  ...WORKSPACE_DRIVE_SCOPES
+  ...WORKSPACE_DRIVE_SCOPES,
+  ...WORKSPACE_SHEETS_SCOPES,
+  ...WORKSPACE_GMAIL_SCOPES
 ];
 
 export const googleProvider = new GoogleAuthProvider();

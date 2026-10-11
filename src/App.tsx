@@ -35,6 +35,8 @@ const ProjectDetail = React.lazy(() => import('./pages/ProjectDetail'));
 const NeuralLab = React.lazy(() => import('./pages/NeuralLab'));
 const GoogleDrive = React.lazy(() => import('./pages/GoogleDrive'));
 const GoogleDocs = React.lazy(() => import('./pages/GoogleDocs'));
+const GoogleSheets = React.lazy(() => import('./pages/GoogleSheets'));
+const GoogleGmail = React.lazy(() => import('./pages/GoogleGmail'));
 const AIAssistant = React.lazy(() => import('./components/AIAssistant'));
 
 function App() {
@@ -84,6 +86,8 @@ function App() {
               <Route path="/neurallab" element={<NeuralLab />} />
               <Route path="/drive" element={<GoogleDrive />} />
               <Route path="/docs" element={<GoogleDocs />} />
+              <Route path="/sheets" element={<GoogleSheets />} />
+              <Route path="/gmail" element={<GoogleGmail />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/dashboard" element={<Dashboard />} />
             </Routes>
