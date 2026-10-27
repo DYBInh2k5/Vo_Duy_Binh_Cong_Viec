@@ -14,6 +14,7 @@
     "docs": "Google Docs",
     "sheets": "Google Sheets",
     "gmail": "Gmail Dispatch",
+    "calendar": "Google Calendar",
     "dashboard": "Dashboard",
     "guestbook": "Guestbook",
     "rubik": "Rubik's Cube",
@@ -51,5 +52,30 @@
   "experience": {
     "hero": "EXPERIENCE\nPATH",
     "subtitle": "A non-linear progression of creative engineering, architectural code, and structural problem solving."
+  },
+  "rubik": {
+    "title": "Rubik Labs",
+    "subtitle": "v2.0.0 / BAUHAUS HUE & GEOMETRY PROTOCOL",
+    "tabPalette": "Color Palette",
+    "tabCube": "Cube Mechanics",
+    "presetThemes": "Preset Palettes",
+    "customFaces": "6-Face Spectrum",
+    "upFace": "Top (+Y / U)",
+    "downFace": "Bottom (-Y / D)",
+    "frontFace": "Front (+Z / F)",
+    "backFace": "Back (-Z / B)",
+    "rightFace": "Right (+X / R)",
+    "leftFace": "Left (-X / L)",
+    "coreFace": "Internal Core",
+    "surfaceFinish": "Surface Finish",
+    "matte": "Matte",
+    "glossy": "Glossy",
+    "metallic": "Metallic",
+    "shuffle": "Shuffle Algorithm",
+    "resetCube": "Soft Reset",
+    "resetAll": "Hard Reset",
+    "randomizePalette": "Randomize Hue",
+    "resetBauhaus": "Bauhaus Default",
+    "copied": "Palette copied!"
   }
 }

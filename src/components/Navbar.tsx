@@ -97,7 +97,8 @@ const Navbar: React.FC = () => {
             { name: t('nav.drive') || 'Google Drive', path: '/drive', badge: 'VAULT' },
             { name: t('nav.docs') || 'Google Docs', path: '/docs', badge: 'DOCS' },
             { name: t('nav.sheets') || 'Google Sheets', path: '/sheets', badge: 'SHEETS' },
-            { name: t('nav.gmail') || 'Gmail Dispatch', path: '/gmail', badge: 'GMAIL' }
+            { name: t('nav.gmail') || 'Gmail Dispatch', path: '/gmail', badge: 'GMAIL' },
+            { name: t('nav.calendar') || 'Google Calendar', path: '/calendar', badge: 'CALENDAR' }
           ]
         },
         {

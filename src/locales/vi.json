@@ -14,6 +14,7 @@
     "docs": "Google Docs Studio",
     "sheets": "Kho Google Sheets",
     "gmail": "Trạm Thư Gmail",
+    "calendar": "Lịch Google Calendar",
     "dashboard": "Điều khiển",
     "guestbook": "Lưu bút",
     "rubik": "Khối Rubik",
@@ -51,5 +52,30 @@
   "experience": {
     "hero": "LỘ TRÌNH\nKINH NGHIỆM",
     "subtitle": "Một sự tiến triển không tuyến tính của kỹ thuật sáng tạo, mã kiến trúc và giải quyết vấn đề cấu trúc."
+  },
+  "rubik": {
+    "title": "Phòng Thí Nghiệm Rubik",
+    "subtitle": "v2.0.0 / GIAO THỨC MÀU SẮC & HÌNH HỌC BAUHAUS",
+    "tabPalette": "Bảng Màu Sắc",
+    "tabCube": "Cơ Chế Khối",
+    "presetThemes": "Bộ Màu Có Sẵn",
+    "customFaces": "Tùy Chỉnh 6 Mặt",
+    "upFace": "Mặt Trên (+Y / U)",
+    "downFace": "Mặt Dưới (-Y / D)",
+    "frontFace": "Mặt Trước (+Z / F)",
+    "backFace": "Mặt Sau (-Z / B)",
+    "rightFace": "Mặt Phải (+X / R)",
+    "leftFace": "Mặt Trái (-X / L)",
+    "coreFace": "Lõi Trong Khối",
+    "surfaceFinish": "Độ Bóng Bề Mặt",
+    "matte": "Nhám (Matte)",
+    "glossy": "Bóng (Glossy)",
+    "metallic": "Kim loại (Metallic)",
+    "shuffle": "Xáo Khối Ngẫu Nhiên",
+    "resetCube": "Khôi Phục Vị Trí",
+    "resetAll": "Đặt Lại Hoàn Toàn",
+    "randomizePalette": "Ngẫu Nhiên Màu Sắc",
+    "resetBauhaus": "Chuẩn Bauhaus",
+    "copied": "Đã sao chép mã màu!"
   }
 }

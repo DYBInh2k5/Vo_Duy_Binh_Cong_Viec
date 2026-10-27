@@ -4,7 +4,7 @@ import { onAuthStateChanged, User } from 'firebase/auth';
 import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc, setDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { handleFirestoreError, OperationType } from '../lib/firestoreUtils';
-import { PROJECTS, EXPERIENCE } from '../constants';
+import { PROJECTS, EXPERIENCE, DEFAULT_BLOG_POSTS } from '../constants';
 import { Layout, Plus, Trash2, Edit2, LogOut, Save, RefreshCw, Layers, BookOpen, Briefcase, X, Upload, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -71,7 +71,28 @@ const Admin = () => {
           handleFirestoreError(err, OperationType.CREATE, path);
         }
       }
-      alert("Initial data synced to Firestore!");
+      // Sync Default Blogs
+      for (const b of DEFAULT_BLOG_POSTS) {
+        const path = `blogs/${b.id}`;
+        try {
+          await setDoc(doc(db, 'blogs', b.id), {
+            title: b.title,
+            excerpt: b.excerpt,
+            content: b.content,
+            date: b.date,
+            category: b.category,
+            tags: b.tags,
+            image: b.image,
+            author: b.author,
+            readTime: b.readTime,
+            color: b.color,
+            published: true
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.WRITE, path);
+        }
+      }
+      alert("Initial data synced to Firestore (Projects, Experience, and Blogs)!");
       fetchData();
     } catch (error) {
       console.error("Sync Error:", error);

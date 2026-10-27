@@ -78,11 +78,32 @@ export const WORKSPACE_GMAIL_SCOPES = [
   'https://www.googleapis.com/auth/gmail.settings.sharing'
 ];
 
+export const WORKSPACE_CALENDAR_SCOPES = [
+  'https://www.googleapis.com/auth/calendar',
+  'https://www.googleapis.com/auth/calendar.acls',
+  'https://www.googleapis.com/auth/calendar.acls.readonly',
+  'https://www.googleapis.com/auth/calendar.app.created',
+  'https://www.googleapis.com/auth/calendar.calendarlist',
+  'https://www.googleapis.com/auth/calendar.calendarlist.readonly',
+  'https://www.googleapis.com/auth/calendar.calendars',
+  'https://www.googleapis.com/auth/calendar.calendars.readonly',
+  'https://www.googleapis.com/auth/calendar.events',
+  'https://www.googleapis.com/auth/calendar.events.freebusy',
+  'https://www.googleapis.com/auth/calendar.events.owned',
+  'https://www.googleapis.com/auth/calendar.events.owned.readonly',
+  'https://www.googleapis.com/auth/calendar.events.public.readonly',
+  'https://www.googleapis.com/auth/calendar.events.readonly',
+  'https://www.googleapis.com/auth/calendar.freebusy',
+  'https://www.googleapis.com/auth/calendar.readonly',
+  'https://www.googleapis.com/auth/calendar.settings.readonly'
+];
+
 export const ALL_WORKSPACE_SCOPES = [
   ...WORKSPACE_DOCS_SCOPES,
   ...WORKSPACE_DRIVE_SCOPES,
   ...WORKSPACE_SHEETS_SCOPES,
-  ...WORKSPACE_GMAIL_SCOPES
+  ...WORKSPACE_GMAIL_SCOPES,
+  ...WORKSPACE_CALENDAR_SCOPES
 ];
 
 export const googleProvider = new GoogleAuthProvider();

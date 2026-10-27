@@ -90,6 +90,13 @@ export const EXPERIMENTS = [
 
 export const EXPERIENCE = [
   {
+    company: "Reputyze Asia",
+    role: "PROJECT MANAGER INTERN",
+    period: "14 AUG 2026 — PRESENT",
+    description: "Practicing and applying project management methodologies, coordinating sprint schedules, aligning cross-functional tech & creative teams, and tracking delivery milestones for client solutions.",
+    color: "bauhaus-yellow"
+  },
+  {
     company: "AI LAB / TECH HUB",
     role: "AI ENGINEER INTERN",
     period: "JAN 2026 — PRESENT",
@@ -177,3 +184,214 @@ export const PERSONAL_INFO = {
     youtube: "https://www.youtube.com/@duybinh4741"
   }
 };
+
+export interface BlogPostItem {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  date: string;
+  category: string;
+  tags: string[];
+  image: string;
+  author: string;
+  readTime: string;
+  color: "bauhaus-red" | "bauhaus-blue" | "bauhaus-yellow";
+  published?: boolean;
+}
+
+export const DEFAULT_BLOG_POSTS: BlogPostItem[] = [
+  {
+    id: "neural-infrastructure-bauhaus",
+    title: "BAUHAUS IN NEURAL INFRASTRUCTURE: FORM FOLLOWS FUNCTION IN AI SYSTEMS",
+    excerpt: "How the 1919 Bauhaus school principles of functional rigor, geometric purity, and minimalism inform modern multi-agent systems and real-time inference pipelines.",
+    category: "AI Architecture",
+    date: "2026-08-20",
+    tags: ["Bauhaus", "AI Architecture", "Systems", "Design"],
+    image: "https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=1200&auto=format&fit=crop",
+    author: "Võ Duy Bình (coDY)",
+    readTime: "5 min read",
+    color: "bauhaus-blue",
+    published: true,
+    content: `# Bauhaus in Neural Infrastructure: Form Follows Function in AI Systems
+
+In 1919, Walter Gropius founded the Staatliches Bauhaus in Weimar with a manifesto declaring that design must strip away ornamental excess in favor of structural truth. More than a century later, modern software architecture—particularly distributed neural computing and multi-agent AI ecosystems—faces an analogous crisis of decoration.
+
+We are suffocating in convoluted agent graphs, redundant orchestration layers, and unmaintainable prompt wrappers. The antidote is brutalist discipline.
+
+---
+
+## 1. The Principle of Reduction
+
+Every component in a software system must exist because its absence would collapse the pipeline:
+
+- **Zero-Pill Discipline**: Stop wrapping fundamental data queries in ten layers of abstraction.
+- **Direct Input/Output Channels**: Route prompt transformations directly through typed schemas with compile-time guarantees.
+- **Visual & Structural Honesty**: Expose state changes visibly instead of masking latency with deceptive animations.
+
+\`\`\`ts
+// Bauhaus Functional Agent Interface
+export interface ProtocolNode<TInput, TOutput> {
+  readonly id: string;
+  readonly protocolVersion: string;
+  execute(input: TInput): Promise<TOutput>;
+  validate(data: unknown): data is TOutput;
+}
+\`\`\`
+
+---
+
+## 2. Rigid Grid as Cognitive Anchor
+
+When designing operational consoles for complex AI models (such as LLM evaluation suites or multi-modal diffusion pipelines), the user's cognitive load must be dedicated to analyzing model drift and latency, not deciphering fluid layout shifts.
+
+By locking the interface to rigid geometric cells (bordered in sharp black with primary accents of red, blue, and yellow), the engineer instinctively knows where the control plane ends and telemetry begins.
+
+---
+
+## 3. Forward Protocol
+
+As we push deeper into autonomous agent swarms and edge-computing models, remember Gropius's foundational tenet:
+
+> *"The mind is like an umbrella - it functions best when open to structural simplicity."*
+
+Initialize the system. Maintain the structure. Keep the grid unbreakable.`
+  },
+  {
+    id: "reputyze-pm-agile-ai",
+    title: "AGILE AI PROJECT MANAGEMENT AT REPUTYZE ASIA: ORCHESTRATING TECH & CREATIVE",
+    excerpt: "Reflections from stepping into the Project Manager role at Reputyze Asia: bridging the gap between algorithmic automation, sprint velocity, and creative deliverables.",
+    category: "Project Management",
+    date: "2026-08-16",
+    tags: ["Project Management", "Reputyze Asia", "Agile", "Workflows"],
+    image: "https://images.unsplash.com/photo-1574169208507-84376144848b?q=80&w=1200&auto=format&fit=crop",
+    author: "Võ Duy Bình (coDY)",
+    readTime: "6 min read",
+    color: "bauhaus-yellow",
+    published: true,
+    content: `# Agile AI Project Management at Reputyze Asia: Orchestrating Tech & Creative
+
+Beginning on August 14, 2026, I stepped into the role of Project Manager Intern at Reputyze Asia. Managing digital projects where high-speed creative production intersects with bleeding-edge AI models introduces unique coordination challenges that traditional scrum frameworks struggle to address.
+
+Here are the key protocols and takeaways established over my tenure.
+
+---
+
+## 1. The Dual-Track Velocity Matrix
+
+Traditional development sprints measure story points based on code completion. In an agency delivering automated media campaigns and intelligent tooling, our deliverable cadence has two speeds:
+
+1. **Deterministic Track**: Backend APIs, database integrations, and automated pipelines with clear unit test acceptance criteria.
+2. **Generative Track**: Visual assets, prompt iterations, and model fine-tuning where outputs are stochastic and require aesthetic evaluation.
+
+To prevent generative review bottlenecks from halting developer velocity, we decouple model experimentation sprints from client-facing production releases.
+
+---
+
+## 2. Eliminating Communication Noise
+
+In cross-functional environments spanning marketers, video editors, and engineers, terminology misalignment causes 80% of delays.
+
+- **Unified Brief Standard**: Every client request is converted into an explicit JSON-like specification (Input assets, Target model, Output parameters, SLA deadline).
+- **Automated Milestone Verification**: We deploy Google Sheets webhooks and Slack notifications that flag blockers automatically without requiring synchronous status meetings.
+
+---
+
+## 3. Continuous Delivery & Empathy
+
+A project manager is not a task assigner—they are the shock absorber between high-pressure deadlines and engineering craft. Maintaining clear priorities and removing structural friction allows the team to focus on building truly impactful digital experiences.`
+  },
+  {
+    id: "diffusion-models-video-pipeline",
+    title: "AUTOMATING END-TO-END VIDEO SYNTHESIS: DIFFUSION MODELS & TIMELINE AUTOMATION",
+    excerpt: "A breakdown of building automated cinema-grade video generation pipelines combining Stable Diffusion, FFmpeg programmatic stitching, and prompt engineering.",
+    category: "Media Automation",
+    date: "2026-07-28",
+    tags: ["GenAI", "Video Automation", "Diffusion", "Media"],
+    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&auto=format&fit=crop",
+    author: "Võ Duy Bình (coDY)",
+    readTime: "7 min read",
+    color: "bauhaus-red",
+    published: true,
+    content: `# Automating End-to-End Video Synthesis: Diffusion Models & Timeline Automation
+
+During my work with media studios and automated content channels, producing dozens of high-retention short videos daily by hand quickly proved impossible. Scaling required a programmatic pipeline from script to final rendered MP4.
+
+This article outlines the architecture of our automated video generation studio.
+
+---
+
+## Architecture Blueprint
+
+The pipeline executes in four consecutive stages:
+
+1. **Script & Beat Generation**: GPT-4 formats text into timestamped storyboard chunks with explicit visual scene prompts and voiceover pacing.
+2. **Frame Synthesis**: High-throughput inference workers generate 9:16 keyframes using SDXL with ControlNet to maintain character consistency.
+3. **Voice & Subtitle Synthesis**: Text-to-speech engine generates synchronized audio and generates word-level SRT timestamps.
+4. **FFmpeg Assembly**: A Node.js worker pulls frames, applies pan/zoom transitions (Ken Burns effect), overlays dynamic styled captions, and muxes background audio.
+
+\`\`\`bash
+# FFmpeg headless pan & audio muxing snippet
+ffmpeg -loop 1 -i scene_%03d.png -i voiceover.wav \\
+  -vf "zoompan=z='min(zoom+0.0015,1.2)':d=125:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)',format=yuv420p" \\
+  -c:v libx264 -t 5 -pix_fmt yuv420p -shortest render_segment.mp4
+\`\`\`
+
+---
+
+## Key Technical Hurdles
+
+- **Character Drift**: Solved by embedding reference character face vectors and LoRA weights into the pipeline.
+- **Audio Clashing**: Normalizing speech levels to -14 LUFS with dynamic ducking on the musical bed.
+
+The result is a zero-touch pipeline that cuts production cost by 90% while preserving high visual impact.`
+  },
+  {
+    id: "zero-trust-firebase-workspace-integration",
+    title: "FULL-STACK WORKSPACE PROTOCOLS: CONNECTING GOOGLE SHEETS & GMAIL API TO CLOUD INFRASTRUCTURE",
+    excerpt: "Architecting zero-trust client-side OAuth 2.0 with Firebase Firestore rules to seamlessly manage enterprise spreadsheets and automated email dispatch.",
+    category: "Cloud & APIs",
+    date: "2026-07-10",
+    tags: ["Firebase", "Google Workspace", "OAuth", "Cloud"],
+    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop",
+    author: "Võ Duy Bình (coDY)",
+    readTime: "4 min read",
+    color: "bauhaus-blue",
+    published: true,
+    content: `# Full-Stack Workspace Protocols: Connecting Google Sheets & Gmail API to Cloud Infrastructure
+
+Building modern web applications that integrate directly with enterprise productivity ecosystems requires clean separation of concerns:
+
+- Secure token acquisition without leaking client secrets.
+- Firestore security rules strictly validating incoming schema shapes.
+- Direct Google REST API interactions directly in the user context.
+
+---
+
+## Client-Side OAuth Token Dispatch
+
+By leveraging Google Identity Services (GIS) with token client authorization, the user grants scoped permissions without requiring roundtrips through high-risk third-party auth proxies.
+
+\`\`\`ts
+// Token client setup for Google Sheets & Gmail APIs
+const client = window.google.accounts.oauth2.initTokenClient({
+  client_id: CLIENT_ID,
+  scope: [
+    'https://www.googleapis.com/auth/spreadsheets',
+    'https://www.googleapis.com/auth/gmail.send'
+  ].join(' '),
+  callback: (response) => {
+    if (response.access_token) {
+      sessionStorage.setItem('workspace_token', response.access_token);
+    }
+  }
+});
+\`\`\`
+
+---
+
+## Hardening Firestore Rules
+
+Coupled with granular Firestore security rules, only verified admins and authenticated owners can mutate production blueprints, ensuring zero unauthorized writes while maintaining full public transparency for portfolios and technical research logs.`
+  }
+];

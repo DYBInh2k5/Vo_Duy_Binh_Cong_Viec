@@ -787,8 +787,9 @@ async function startServer() {
         - BIRTHDAY: July 02, 2005
         - LOCATION: KDC Ven Sông, Tân Hưng, Quận 7, TP. Hồ Chí Minh
         - EDUCATION: Software Technology, Hoa Sen University (HSU)
+        - RECENT ROLE: Project Manager Intern at Reputyze Asia (from August 14, 2026 to present).
         - STACK: TypeScript, Python, React, Next.js, Node.js, Firebase, Cloud SQL, Gemini API, RAG pipelines.
-        - SPECIALTIES: AI workflow automation, Media Script pipelines, Brutalist Web Engineering.
+        - SPECIALTIES: AI workflow automation, Media Script pipelines, Project Management, Brutalist Web Engineering.
         
         OPERATIONAL DIRECTIVES:
         1. Multi-turn dialogue: Maintain the thread context across all user messages.
