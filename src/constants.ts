@@ -88,69 +88,330 @@ export const EXPERIMENTS = [
   }
 ];
 
-export const EXPERIENCE = [
+export interface ExperienceProject {
+  id: string;
+  name: string;
+  role: string;
+  period: string;
+  status: "COMPLETED" | "IN PROGRESS" | "ARCHIVED" | "DEPLOYED";
+  summary: string;
+  deliverables: string[];
+  techOrTools: string[];
+  metrics: string;
+  link?: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  employmentType: string;
+  description: string;
+  color: "bauhaus-red" | "bauhaus-blue" | "bauhaus-yellow";
+  tags: string[];
+  highlights: string[];
+  projects: ExperienceProject[];
+}
+
+export const EXPERIENCE: ExperienceItem[] = [
   {
+    id: "reputyze-asia",
     company: "Reputyze Asia",
     role: "PROJECT MANAGER INTERN",
     period: "14 AUG 2026 — PRESENT",
+    location: "Ho Chi Minh City",
+    employmentType: "Internship",
     description: "Practicing and applying project management methodologies, coordinating sprint schedules, aligning cross-functional tech & creative teams, and tracking delivery milestones for client solutions.",
-    color: "bauhaus-yellow"
+    color: "bauhaus-yellow",
+    tags: ["AGILE / SCRUM", "SPRINT PLANNING", "CROSS-FUNCTIONAL"],
+    highlights: [
+      "Coordinating sprint timelines and task dependencies across engineering, design, and content teams.",
+      "Standardizing project briefs, milestone checkpoints, and client status reporting.",
+      "Identifying delivery bottlenecks early and facilitating daily/weekly team standups."
+    ],
+    projects: [
+      {
+        id: "reputyze-p1",
+        name: "Client Digital Campaign & Delivery Pipeline",
+        role: "Assistant Project Manager",
+        period: "AUG 2026 — PRESENT",
+        status: "IN PROGRESS",
+        summary: "Coordinating cross-functional delivery schedules between creative production and technical implementation teams for client reputation & digital campaigns.",
+        deliverables: [
+          "Sprint backlog structuring & milestone tracking board",
+          "Weekly stakeholder alignment & risk-mitigation reports",
+          "Standardized brief handoff template for creative & tech squads"
+        ],
+        techOrTools: ["Notion", "Google Workspace", "Jira / Trello", "Slack"],
+        metrics: "Placeholder — ready to update with exact campaign metrics & client deliverables"
+      },
+      {
+        id: "reputyze-p2",
+        name: "Internal Workflow & AI Ops Optimization",
+        role: "Process Coordinator",
+        period: "AUG 2026 — PRESENT",
+        status: "IN PROGRESS",
+        summary: "Streamlining internal reporting and automated status notifications to reduce manual coordination overhead across active client accounts.",
+        deliverables: [
+          "Automated task status & deadline reminder workflows",
+          "SOP documentation for sprint review & QA checklists"
+        ],
+        techOrTools: ["Google Sheets", "Automation Flows", "Documentation"],
+        metrics: "Placeholder — ready to fill with concrete operational KPIs"
+      }
+    ]
   },
   {
+    id: "ai-lab-tech-hub",
     company: "AI LAB / TECH HUB",
     role: "AI ENGINEER INTERN",
     period: "JAN 2026 — PRESENT",
+    location: "Ho Chi Minh City",
+    employmentType: "Internship",
     description: "Developing and optimizing large-scale AI models, focus on RAG pipelines and autonomous agent systems.",
-    color: "bauhaus-blue"
+    color: "bauhaus-blue",
+    tags: ["RAG PIPELINES", "AI AGENTS", "LLM OPS"],
+    highlights: [
+      "Architecting retrieval-augmented generation (RAG) pipelines with vector indexing.",
+      "Evaluating prompt latency, context window efficiency, and multi-agent tool calling."
+    ],
+    projects: [
+      {
+        id: "ailab-p1",
+        name: "Enterprise Knowledge RAG Pipeline",
+        role: "AI Engineer Intern",
+        period: "JAN 2026 — PRESENT",
+        status: "DEPLOYED",
+        summary: "Built a document ingestion, chunking, and semantic retrieval pipeline to ground LLM responses in internal technical documentation.",
+        deliverables: [
+          "Document parsing & semantic chunking pipeline",
+          "Vector search retrieval & citation verification layer",
+          "Evaluation benchmark suite for answer accuracy"
+        ],
+        techOrTools: ["Python", "LangChain", "FastAPI", "Gemini / OpenAI API", "Vector DB"],
+        metrics: "Placeholder — ready to fill with retrieval accuracy & latency stats"
+      }
+    ]
   },
   {
+    id: "ong-ngam-media",
     company: "Cty CP Truyền Thông Ống Ngắm",
     role: "PRODUCTION ASSISTANT & AI AUTOMATION",
     period: "JUL 2025 — SEP 2025",
+    location: "Ho Chi Minh City",
+    employmentType: "Internship / Contract",
     description: "Video AI production, AI automation workflows for media content, and production technical assistance.",
-    color: "bauhaus-red"
+    color: "bauhaus-red",
+    tags: ["VIDEO AI", "MEDIA AUTOMATION", "PRODUCTION"],
+    highlights: [
+      "Integrating generative AI tools into pre-production storyboarding and post-production workflows.",
+      "Supporting on-set technical setup, asset organization, and automated media rendering."
+    ],
+    projects: [
+      {
+        id: "ongngam-p1",
+        name: "AI-Assisted Short-Form Video Production Flow",
+        role: "Production Assistant & Automation",
+        period: "JUL 2025 — SEP 2025",
+        status: "COMPLETED",
+        summary: "Designed automated scripting, voiceover sync, and AI visual asset generation pipelines to accelerate social media video turnaround.",
+        deliverables: [
+          "Automated script-to-storyboard generation workflow",
+          "AI voice & subtitle timing pipeline",
+          "Media asset archive & production checklist"
+        ],
+        techOrTools: ["Diffusion Models", "FFmpeg", "Make / Zapier", "Premiere / CapCut"],
+        metrics: "Placeholder — ready to fill with exact video output & turnaround gains"
+      }
+    ]
   },
   {
+    id: "data-insights-agency",
     company: "Data & Insights Agency",
     role: "DATA ANALYST INTERN",
     period: "MAR 2025 — MAY 2025",
+    location: "Ho Chi Minh City",
+    employmentType: "Part-time Internship",
     description: "Part-time exposure to data modeling, visualization, and business intelligence reporting.",
-    color: "bauhaus-yellow"
+    color: "bauhaus-yellow",
+    tags: ["DATA MODELING", "BI REPORTING", "VISUALIZATION"],
+    highlights: [
+      "Cleaning and transforming multi-source marketing and operational datasets.",
+      "Building interactive KPI dashboards for weekly business reviews."
+    ],
+    projects: [
+      {
+        id: "data-p1",
+        name: "Campaign Performance BI Dashboard",
+        role: "Data Analyst Intern",
+        period: "MAR 2025 — MAY 2025",
+        status: "COMPLETED",
+        summary: "Consolidated raw engagement and conversion spreadsheets into structured analytical views and visual dashboards.",
+        deliverables: [
+          "Automated ETL spreadsheet cleanup templates",
+          "Interactive funnel & cohort visualization report"
+        ],
+        techOrTools: ["SQL", "Python", "Google Sheets", "Looker / PowerBI"],
+        metrics: "Placeholder — ready to fill with dataset scale & reporting impact"
+      }
+    ]
   },
   {
+    id: "mobile-dev-studio",
     company: "Mobile Dev Studio",
     role: "FLUTTER DEVELOPER INTERN",
     period: "JAN 2025 — FEB 2025",
+    location: "Ho Chi Minh City",
+    employmentType: "Internship",
     description: "Building cross-platform mobile applications using Flutter and Dart, focusing on UI/UX and API integration.",
-    color: "bauhaus-blue"
+    color: "bauhaus-blue",
+    tags: ["FLUTTER", "DART", "MOBILE UI/UX"],
+    highlights: [
+      "Translating Figma component specs into responsive cross-platform Flutter widgets.",
+      "Connecting mobile client screens to RESTful backend APIs with clean state handling."
+    ],
+    projects: [
+      {
+        id: "mobile-p1",
+        name: "Cross-Platform Client Mobile App Module",
+        role: "Flutter Developer Intern",
+        period: "JAN 2025 — FEB 2025",
+        status: "COMPLETED",
+        summary: "Implemented core onboarding, profile, and feed modules with smooth animations and REST API state synchronization.",
+        deliverables: [
+          "Reusable UI component kit in Dart/Flutter",
+          "REST API integration with token refresh & error states"
+        ],
+        techOrTools: ["Flutter", "Dart", "REST APIs", "Figma", "Git"],
+        metrics: "Placeholder — ready to fill with app screens/features shipped"
+      }
+    ]
   },
   {
+    id: "ai-web-startup",
     company: "AI/Web Startup",
     role: "FRONTEND DEVELOPER INTERN",
     period: "MAR 2024 — AUG 2024",
+    location: "Ho Chi Minh City",
+    employmentType: "Internship",
     description: "Developing modern web interfaces for AI-integrated platforms using React, Tailwind, and Framer Motion.",
-    color: "bauhaus-red"
+    color: "bauhaus-red",
+    tags: ["REACT", "TAILWIND", "AI INTERFACES"],
+    highlights: [
+      "Building responsive web dashboards and streaming AI chat/generation interfaces.",
+      "Optimizing component reusability and front-end rendering performance."
+    ],
+    projects: [
+      {
+        id: "webstartup-p1",
+        name: "AI Workspace Web Interface",
+        role: "Frontend Developer Intern",
+        period: "MAR 2024 — AUG 2024",
+        status: "DEPLOYED",
+        summary: "Crafted interactive prompt workspaces, real-time streaming result panels, and responsive landing pages.",
+        deliverables: [
+          "Modular React + TypeScript UI library",
+          "Streaming AI output view with interactive controls"
+        ],
+        techOrTools: ["React", "TypeScript", "TailwindCSS", "Framer Motion"],
+        metrics: "Placeholder — ready to fill with frontend performance & user metrics"
+      }
+    ]
   },
   {
+    id: "marketing-agency",
     company: "Marketing Agency",
     role: "FREELANCE AI CONTENT CREATOR",
     period: "2024 — 2025",
+    location: "Remote / HCMC",
+    employmentType: "Freelance",
     description: "Building automated content channels for TikTok, YouTube, FB, and IG using advanced AI tools.",
-    color: "bauhaus-yellow"
+    color: "bauhaus-yellow",
+    tags: ["CONTENT ENGINE", "MULTI-PLATFORM", "GEN-AI"],
+    highlights: [
+      "Operating multi-channel short-form video pipelines across TikTok, Reels, and Shorts.",
+      "Leveraging AI copywriting, voice synthesis, and visual generation for rapid content testing."
+    ],
+    projects: [
+      {
+        id: "mkt-p1",
+        name: "Multi-Channel Automated Content Network",
+        role: "AI Content Creator",
+        period: "2024 — 2025",
+        status: "COMPLETED",
+        summary: "Produced and scaled themed content channels (Tech, Food, Lifestyle) combining trend research with AI production pipelines.",
+        deliverables: [
+          "Content calendar & viral hook templates",
+          "AI-powered video editing & distribution system"
+        ],
+        techOrTools: ["ChatGPT / Gemini", "CapCut", "TikTok Studio", "Canva / Figma"],
+        metrics: "Placeholder — ready to fill with views, follower growth, or channel names"
+      }
+    ]
   },
   {
+    id: "outsourcing-company",
     company: "Outsourcing Company",
     role: "IT SUPPORT INTERN",
     period: "OCT 2023 — DEC 2023",
+    location: "Ho Chi Minh City",
+    employmentType: "Internship",
     description: "Infrastructure support and technical troubleshooting for a company with 50-100 personnel.",
-    color: "bauhaus-blue"
+    color: "bauhaus-blue",
+    tags: ["IT INFRASTRUCTURE", "HELPDESK", "NETWORKING"],
+    highlights: [
+      "Provisioning workstations, OS images, and internal access accounts for 50–100 staff.",
+      "Resolving hardware, local network, and software tooling incidents."
+    ],
+    projects: [
+      {
+        id: "itsupport-p1",
+        name: "Workstation Onboarding & Office Network Maintenance",
+        role: "IT Support Intern",
+        period: "OCT 2023 — DEC 2023",
+        status: "COMPLETED",
+        summary: "Supported daily technical operations, device inventory tracking, and onboarding setups for engineering & office personnel.",
+        deliverables: [
+          "Standardized workstation setup checklist",
+          "Hardware & peripheral asset inventory log"
+        ],
+        techOrTools: ["Windows / macOS", "LAN / Wi-Fi Diagnostics", "IT Ticketing"],
+        metrics: "Supported 50–100 internal staff workstations & network uptime"
+      }
+    ]
   },
   {
+    id: "self-employed",
     company: "Self-Employed",
     role: "FREELANCE DEVELOPER",
     period: "2023 — PRESENT",
+    location: "Ho Chi Minh City / Remote",
+    employmentType: "Freelance",
     description: "Developing custom Web/App/Automation solutions and specialized AI Chatbots for diverse clients.",
-    color: "bauhaus-red"
+    color: "bauhaus-red",
+    tags: ["FULL-STACK", "AI CHATBOTS", "AUTOMATION"],
+    highlights: [
+      "Delivering end-to-end web apps, landing pages, and custom AI chatbot integrations for SMEs & creators.",
+      "Automating repetitive business workflows via Google Workspace, webhooks, and APIs."
+    ],
+    projects: [
+      {
+        id: "freelance-p1",
+        name: "Custom Client Websites & AI Chatbot Integrations",
+        role: "Lead Freelance Developer",
+        period: "2023 — PRESENT",
+        status: "DEPLOYED",
+        summary: "End-to-end scoping, UI/UX design, full-stack development, and deployment of tailored web tools and conversational AI bots.",
+        deliverables: [
+          "Custom responsive React/Next.js web applications",
+          "Domain-specific AI chatbots & automated lead capture flows"
+        ],
+        techOrTools: ["React", "Node.js", "Firebase", "Gemini / OpenAI", "TailwindCSS"],
+        metrics: "Placeholder — ready to fill with specific client projects & links"
+      }
+    ]
   }
 ];
 

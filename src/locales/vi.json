@@ -51,7 +51,20 @@
   },
   "experience": {
     "hero": "LỘ TRÌNH\nKINH NGHIỆM",
-    "subtitle": "Một sự tiến triển không tuyến tính của kỹ thuật sáng tạo, mã kiến trúc và giải quyết vấn đề cấu trúc."
+    "subtitle": "Một sự tiến triển không tuyến tính của kỹ thuật sáng tạo, mã kiến trúc và giải quyết vấn đề cấu trúc.",
+    "clickHint": "Bấm vào từng ô công ty để xem chi tiết các dự án & công việc đã thực hiện",
+    "viewProjects": "Xem dự án & công việc",
+    "projectsLogged": "DỰ ÁN ĐÃ GHI NHẬN",
+    "companyArchive": "HỒ SƠ DỰ ÁN TẠI CÔNG TY",
+    "responsibilities": "Nhiệm vụ & Vai trò chính",
+    "projectsTitle": "Các Dự Án & Công Việc Đã Thực Hiện",
+    "deliverables": "Sản phẩm / Đầu việc chính",
+    "tools": "Công cụ & Công nghệ",
+    "outcome": "Kết quả / Chỉ số",
+    "openLink": "Xem liên kết",
+    "prevCompany": "Công ty trước",
+    "nextCompany": "Công ty tiếp",
+    "noProjects": "Dữ liệu dự án đang chờ cập nhật thêm."
   },
   "rubik": {
     "title": "Phòng Thí Nghiệm Rubik",

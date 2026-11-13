@@ -51,7 +51,20 @@
   },
   "experience": {
     "hero": "EXPERIENCE\nPATH",
-    "subtitle": "A non-linear progression of creative engineering, architectural code, and structural problem solving."
+    "subtitle": "A non-linear progression of creative engineering, architectural code, and structural problem solving.",
+    "clickHint": "Click any company card to inspect projects & deliverables",
+    "viewProjects": "View Work & Projects",
+    "projectsLogged": "PROJECTS LOGGED",
+    "companyArchive": "COMPANY WORK ARCHIVE",
+    "responsibilities": "Core Responsibilities",
+    "projectsTitle": "Executed Projects & Deliverables",
+    "deliverables": "Key Deliverables",
+    "tools": "Tools & Stack",
+    "outcome": "Outcome / Metrics",
+    "openLink": "View Artifact",
+    "prevCompany": "Prev Role",
+    "nextCompany": "Next Role",
+    "noProjects": "Project details are queued for update."
   },
   "rubik": {
     "title": "Rubik Labs",
