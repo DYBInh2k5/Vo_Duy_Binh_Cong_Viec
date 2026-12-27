@@ -16,8 +16,8 @@ const Home = () => {
   const featuredProjects = PROJECTS.slice(0, 3);
 
   useSEO({
-    description: 'Portfolio of Võ Duy Bình (coDY) - Software Tech Student, Content Creator, and AI Engineer specialising in Bauhaus-inspired digital experiences.',
-    keywords: ['Võ Duy Bình', 'coDY', 'Software Tech Student', 'Content Creator', 'AI Engineer', 'Bauhaus Design', 'React Portfolio']
+    description: 'Portfolio of Võ Duy Bình (coDY) — Full-Stack & Flutter Developer, IT PM / BA / PO, and AI & Automation Builder. Software Engineering @ Hoa Sen University (GPA 3.2/4.0).',
+    keywords: ['Võ Duy Bình', 'coDY', 'IT PM', 'Business Analyst', 'Full-Stack Developer', 'Flutter', 'AI Automation', 'Hoa Sen University', 'Bauhaus Portfolio']
   });
 
   return (
@@ -37,8 +37,8 @@ const Home = () => {
                 <span className="text-bauhaus-red">(coDY)</span>
               </h1>
             </div>
-            <p className="text-xl sm:text-2xl md:text-[32px] font-bold text-bauhaus-blue uppercase mt-base tracking-tight">
-              Software Tech Student | Content Creator | AI Engineer
+            <p className="text-xl sm:text-2xl md:text-[28px] font-bold text-bauhaus-blue uppercase mt-base tracking-tight">
+              IT PM / BA / PO | Full-Stack & Flutter | AI & Automation
             </p>
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-md mt-lg">
               <Link
@@ -115,7 +115,7 @@ const Home = () => {
         <div className="flex justify-between items-end mb-lg">
           <h3 className="text-5xl font-black uppercase tracking-tighter">Featured Projects</h3>
           <div className="hidden md:block h-1 flex-1 bg-black mx-md mb-4"></div>
-          <div className="font-bold uppercase tracking-widest text-sm">Archive / 2024</div>
+          <div className="font-bold uppercase tracking-widest text-sm">Archive / 2026</div>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
@@ -141,7 +141,7 @@ const Home = () => {
                   {project.description}
                 </p>
                 <div className="mt-8 flex justify-between items-center group-hover:text-bauhaus-red transition-colors">
-                  <Link to="/projects" className="font-bold uppercase underline decoration-2 underline-offset-2">Details</Link>
+                  <Link to={`/projects/${project.id}`} className="font-bold uppercase underline decoration-2 underline-offset-2">Details</Link>
                   <ArrowRight size={24} />
                 </div>
               </div>
@@ -159,16 +159,16 @@ const Home = () => {
       {/* Stats Section */}
       <section className="mt-xl grid grid-cols-1 md:grid-cols-4 gap-md mb-xl">
         <div className="md:col-span-2 bg-bauhaus-yellow border-4 border-black p-8 sm:p-12 hard-shadow">
-          <div className="text-7xl sm:text-9xl lg:text-[120px] leading-[0.9] font-black text-black">10+</div>
-          <div className="text-xl sm:text-2xl font-bold uppercase mt-base tracking-tight">Languages &<br />Frameworks</div>
+          <div className="text-7xl sm:text-9xl lg:text-[120px] leading-[0.9] font-black text-black">3.2</div>
+          <div className="text-xl sm:text-2xl font-bold uppercase mt-base tracking-tight">GPA / 4.0<br />Software Engineering (HSU)</div>
         </div>
         <div className="bg-bauhaus-blue border-4 border-black p-12 hard-shadow text-white">
-          <div className="text-6xl font-black">05</div>
-          <div className="text-sm font-bold uppercase mt-base tracking-widest">Active Channels</div>
+          <div className="text-6xl font-black">06</div>
+          <div className="text-sm font-bold uppercase mt-base tracking-widest">Verified Roles</div>
         </div>
         <div className="bg-bauhaus-red border-4 border-black p-12 hard-shadow text-white">
-          <div className="text-6xl font-black">AI</div>
-          <div className="text-sm font-bold uppercase mt-base tracking-widest">Powered Creativity</div>
+          <div className="text-6xl font-black">12</div>
+          <div className="text-sm font-bold uppercase mt-base tracking-widest">Featured Projects</div>
         </div>
       </section>
 

@@ -38,6 +38,8 @@ const GoogleDocs = React.lazy(() => import('./pages/GoogleDocs'));
 const GoogleSheets = React.lazy(() => import('./pages/GoogleSheets'));
 const GoogleGmail = React.lazy(() => import('./pages/GoogleGmail'));
 const GoogleCalendar = React.lazy(() => import('./pages/GoogleCalendar'));
+const GoogleChat = React.lazy(() => import('./pages/GoogleChat'));
+const GoogleTasks = React.lazy(() => import('./pages/GoogleTasks'));
 const AIAssistant = React.lazy(() => import('./components/AIAssistant'));
 
 function App() {
@@ -90,6 +92,8 @@ function App() {
               <Route path="/sheets" element={<GoogleSheets />} />
               <Route path="/gmail" element={<GoogleGmail />} />
               <Route path="/calendar" element={<GoogleCalendar />} />
+              <Route path="/chat" element={<GoogleChat />} />
+              <Route path="/tasks" element={<GoogleTasks />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/dashboard" element={<Dashboard />} />
             </Routes>

@@ -245,9 +245,11 @@ export const downloadAsHTML = (cvData: StructuredCV, style: 'baudgrid' | 'indusm
         <div><b>LOCATION:</b> HỒ CHÍ MINH, VIỆT NAM</div>
       </div>
       <div style="margin-bottom: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+        <a href="${PERSONAL_INFO.socials.portfolio}" target="_blank" style="font-family: monospace; font-weight: 900; color: #00f; text-decoration: none;">[PORTFOLIO]</a>
+        <a href="${PERSONAL_INFO.socials.cvHub}" target="_blank" style="font-family: monospace; font-weight: 900; color: #00f; text-decoration: none;">[CV HUB]</a>
         <a href="${PERSONAL_INFO.socials.github}" target="_blank" style="font-family: monospace; font-weight: 900; color: #00f; text-decoration: none;">[GITHUB]</a>
         <a href="${PERSONAL_INFO.socials.linkedin}" target="_blank" style="font-family: monospace; font-weight: 900; color: #00f; text-decoration: none;">[LINKEDIN]</a>
-        <a href="${PERSONAL_INFO.socials.beacons}" target="_blank" style="font-family: monospace; font-weight: 900; color: #00f; text-decoration: none;">[PORTFOLIO HUB (BEACONS)]</a>
+        <a href="${PERSONAL_INFO.socials.beacons}" target="_blank" style="font-family: monospace; font-weight: 900; color: #00f; text-decoration: none;">[BEACONS]</a>
       </div>
     `;
 
@@ -255,8 +257,8 @@ export const downloadAsHTML = (cvData: StructuredCV, style: 'baudgrid' | 'indusm
       <div style="border: 4px solid #000; padding: 20px; background-color: #ffff00; margin-bottom: 25px;">
         <div style="font-family: monospace; font-size: 11px; font-weight: 900;">[EDUCATIONAL_FOUNDATION]</div>
         <h3 style="font-size: 20px; font-weight: 900; margin: 5px 0 0 0; text-transform: uppercase;">🎓 ĐẠI HỌC HOA SEN (HSU)</h3>
-        <p style="margin: 5px 0 0 0; font-weight: bold; font-size: 14px;">Chuyên ngành Công nghệ phần mềm</p>
-        <p style="margin: 5px 0 0 0; font-family: monospace; font-size: 12px;"><b>Ngôn ngữ tích hợp:</b> ${PERSONAL_INFO.languages.join(' / ')}</p>
+        <p style="margin: 5px 0 0 0; font-weight: bold; font-size: 14px;">Kỹ thuật Phần mềm (Software Engineering) • ${PERSONAL_INFO.educationPeriod} • Dự kiến tốt nghiệp: ${PERSONAL_INFO.expectedGraduation} • GPA ${PERSONAL_INFO.gpa}</p>
+        <p style="margin: 5px 0 0 0; font-family: monospace; font-size: 12px;"><b>Ngôn ngữ & Chứng chỉ:</b> ${PERSONAL_INFO.languages.join(' / ')} • ${PERSONAL_INFO.certifications.join(', ')}</p>
       </div>
     `;
 
@@ -459,7 +461,9 @@ export const downloadAsMarkdown = (cvData: StructuredCV, injectCody: boolean) =>
     content += `> **Location:** Ho Chi Minh City, Vietnam\n`;
     content += `> **GitHub:** [${PERSONAL_INFO.socials.github}](${PERSONAL_INFO.socials.github})\n`;
     content += `> **LinkedIn:** [${PERSONAL_INFO.socials.linkedin}](${PERSONAL_INFO.socials.linkedin})\n`;
-    content += `> **Portfolio:** [${PERSONAL_INFO.socials.beacons}](${PERSONAL_INFO.socials.beacons})\n\n`;
+    content += `> **Portfolio:** [${PERSONAL_INFO.socials.portfolio}](${PERSONAL_INFO.socials.portfolio})\n`;
+    content += `> **CV Hub:** [${PERSONAL_INFO.socials.cvHub}](${PERSONAL_INFO.socials.cvHub})\n`;
+    content += `> **Beacons:** [${PERSONAL_INFO.socials.beacons}](${PERSONAL_INFO.socials.beacons})\n\n`;
   }
 
   content += `### Philosophy Statement\n`;
@@ -489,8 +493,9 @@ export const downloadAsMarkdown = (cvData: StructuredCV, injectCody: boolean) =>
   if (injectCody) {
     content += `### Educational Foundation\n`;
     content += `- **Institution:** Hoa Sen University (HSU)\n`;
-    content += `- **Degree:** Software Engineering Focus\n`;
-    content += `- **Languages:** ${PERSONAL_INFO.languages.join(' / ')}\n\n`;
+    content += `- **Degree:** Software Engineering (${PERSONAL_INFO.educationPeriod}, Expected Graduation: ${PERSONAL_INFO.expectedGraduation}, GPA: ${PERSONAL_INFO.gpa})\n`;
+    content += `- **Languages:** ${PERSONAL_INFO.languages.join(' / ')}\n`;
+    content += `- **Certifications:** ${PERSONAL_INFO.certifications.join(', ')}\n\n`;
 
     content += `### Professional History & Work Timeline\n`;
     EXPERIENCE.forEach(exp => {

@@ -548,7 +548,7 @@ ${messages.map(m => `### ${m.role === 'user' ? 'USER' : 'ASSISTANT'} [${m.timest
                 isVi ? "Kiến trúc hệ thống của coDY?" : "coDY system architecture?",
                 isVi ? "Google Search: Tin tức AI mới nhất" : "Google Search: Latest AI news",
                 isVi ? "Tối ưu hóa mã nguồn TypeScript" : "TypeScript optimization rules",
-                isVi ? "Kinh nghiệm tại Ống Ngắm Media" : "Ong Ngam Media history"
+                isVi ? "Kinh nghiệm tại Reputyze Asia & ViewfinderMedia" : "Reputyze Asia & ViewfinderMedia history"
               ].map((pill, i) => (
                 <button
                   key={i}

@@ -14,8 +14,8 @@ export interface GalleryItem {
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "g1",
-    titleEn: "Ống Ngắm Cinematic Frame",
-    titleVi: "Khung Hình Điện Ảnh Ống Ngắm",
+    titleEn: "ViewfinderMedia Cinematic Frame",
+    titleVi: "Khung Hình Điện Ảnh ViewfinderMedia",
     category: "CINEMA",
     descriptionEn: "Cinematic depth composition captured during local music production showreel with heavy dramatic backlighting.",
     descriptionVi: "Bố cục chiều sâu điện ảnh được ghi lại trong quá trình sản xuất video âm nhạc với ánh sáng ngược đầy kịch tính.",

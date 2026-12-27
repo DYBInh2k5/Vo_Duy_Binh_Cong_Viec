@@ -69,7 +69,7 @@ export default function NeuralScriptArchitect() {
         duration: "4s",
         visualCue: "The screen flashes Bauhaus yellow. Giant black tracking-tighter text displays: 'VDB / CODY'. Social beacons link overlays in clear mono font.",
         audioCue: "Tension resolution chord with sharp vinyl audio scratch halt.",
-        spokenScript: "Build systems that operate with absolute graphic intent. Explore the system nodes at beacons.ai/cody.vdb. Join the grid."
+        spokenScript: "Build systems that operate with absolute graphic intent. Explore the system nodes at voduybinh272005.me. Join the grid."
       }
     ]
   });
@@ -232,7 +232,7 @@ PRODUCTION NOTES: ${scriptData.productionNotes}`;
             AI MEDIA SCRIPT ARCHITECT
           </h2>
           <p className="text-xs font-bold text-stone-600 uppercase tracking-wider mt-1">
-            Bespoke video & script pipeline customized for technical branding, leveraging coDY's background at Ống Ngắm Media
+            Bespoke video & script pipeline customized for technical branding, leveraging coDY's background at ViewfinderMedia
           </p>
         </div>
         <Video size={36} className="text-bauhaus-blue hidden sm:block animate-pulse" />

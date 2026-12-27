@@ -31,7 +31,7 @@ export const generateResumePDF = () => {
     
     doc.setFontSize(10);
     doc.setFont('helvetica', 'italic');
-    doc.text('AI ENGINEER // SOFTWARE TECH // CONTENT CREATOR', 15, 33);
+    doc.text('IT PM / BA / PO  //  FULL-STACK & FLUTTER  //  AI & AUTOMATION', 15, 33);
 
     // Contact Info Bar
     bauhausRect(0, 40, 210, 10, primaryColor);
@@ -43,14 +43,32 @@ export const generateResumePDF = () => {
     doc.text(contactText, 15, 46);
 
     // Main Content
-    let y = 60;
+    let y = 58;
     doc.setTextColor(black);
+
+    // Education & Credentials
+    doc.setFontSize(12);
+    doc.text('EDUCATION & CREDENTIALS', 15, y);
+    bauhausRect(15, y + 2, 50, 1, secondaryColor);
+    y += 9;
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'bold');
+    doc.text(removeAccents(PERSONAL_INFO.education), 15, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`GPA: ${PERSONAL_INFO.gpa}  |  Expected Graduation: ${PERSONAL_INFO.expectedGraduation}`, 195, y, { align: 'right' });
+    y += 5;
+    doc.setFontSize(8);
+    doc.text(removeAccents(`Languages: ${PERSONAL_INFO.languages.join(' | ')}  |  Certifications: ${PERSONAL_INFO.certifications.join(', ')}`), 15, y);
+    y += 4;
+    doc.text(`Portfolio: ${PERSONAL_INFO.socials.portfolio}  |  CV Hub: ${PERSONAL_INFO.socials.cvHub}`, 15, y);
+    y += 10;
 
     // Work Experience
     doc.setFontSize(14);
-    doc.text('RELEVANT_INFRASTRUCTURE', 15, y);
+    doc.setFont('helvetica', 'bold');
+    doc.text('WORK EXPERIENCE', 15, y);
     bauhausRect(15, y + 2, 50, 1, secondaryColor);
-    y += 15;
+    y += 12;
 
     EXPERIENCE.forEach((exp) => {
         if (y > 250) {
@@ -62,7 +80,7 @@ export const generateResumePDF = () => {
         doc.text(removeAccents(exp.role).toUpperCase(), 15, y);
         doc.setFont('helvetica', 'normal');
         doc.setTextColor(primaryColor);
-        doc.text(removeAccents(exp.company).toUpperCase(), 195, y, { align: 'right' }); // Increased X to 195 or 150 according to alignment boundaries
+        doc.text(removeAccents(exp.company).toUpperCase(), 195, y, { align: 'right' });
         
         y += 5;
         doc.setTextColor(black);
@@ -74,43 +92,37 @@ export const generateResumePDF = () => {
         doc.setFont('helvetica', 'normal');
         const lines = doc.splitTextToSize(removeAccents(exp.description), 180);
         doc.text(lines, 15, y);
-        y += (lines.length * 4) + 10;
+        y += (lines.length * 4) + 8;
     });
 
     // Skills
-    if (y > 230) {
+    if (y > 225) {
         doc.addPage();
         y = 20;
     }
-    y += 10;
+    y += 6;
     doc.setFontSize(14);
     doc.setFont('helvetica', 'bold');
-    doc.text('TECH_SPECIFICATIONS', 15, y);
+    doc.text('SKILLS & TECH STACK', 15, y);
     bauhausRect(15, y + 2, 50, 1, primaryColor);
-    y += 15;
+    y += 12;
 
-    doc.setFontSize(9);
-    doc.text('AI & ML:', 15, y);
-    doc.setFont('helvetica', 'normal');
-    const aiSkills = removeAccents(SKILLS.ai.join(', '));
-    const aiLines = doc.splitTextToSize(aiSkills, 150);
-    doc.text(aiLines, 45, y);
-    y += (aiLines.length * 4.5) + 4;
+    const skillGroups: Array<[string, string[]]> = [
+        ['PM / BA / PO:', SKILLS.pm_ba],
+        ['DEV STACK:', SKILLS.tech],
+        ['AI & AUTO:', SKILLS.ai],
+        ['QA / DATA:', SKILLS.qa_data]
+    ];
 
-    doc.setFont('helvetica', 'bold');
-    doc.text('CORE_DEV:', 15, y);
-    doc.setFont('helvetica', 'normal');
-    const techSkills = removeAccents(SKILLS.tech.join(', '));
-    const techLines = doc.splitTextToSize(techSkills, 150);
-    doc.text(techLines, 45, y);
-    y += (techLines.length * 4.5) + 4;
-
-    doc.setFont('helvetica', 'bold');
-    doc.text('CREATIVE:', 15, y);
-    doc.setFont('helvetica', 'normal');
-    const creativeSkills = removeAccents(SKILLS.creative.join(', '));
-    const creativeLines = doc.splitTextToSize(creativeSkills, 150);
-    doc.text(creativeLines, 45, y);
+    skillGroups.forEach(([label, items]) => {
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'bold');
+        doc.text(label, 15, y);
+        doc.setFont('helvetica', 'normal');
+        const lines = doc.splitTextToSize(removeAccents(items.join(', ')), 150);
+        doc.text(lines, 45, y);
+        y += (lines.length * 4.5) + 4;
+    });
 
     // Save
     doc.save(`VO_DUY_BINH_RESUME_${Date.now()}.pdf`);

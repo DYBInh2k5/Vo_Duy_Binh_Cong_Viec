@@ -278,7 +278,7 @@ export const GmailStudio: React.FC = () => {
     if (type === 'recruiter') {
       setComposeSubject('[coDY Dossier] Software Engineer & Architectural AI Developer');
       setComposeBody(
-        `Greetings,\n\nI am reaching out regarding software engineering opportunities. I specialize in fullstack React architectures, Google Workspace integrations, and generative AI pipelines built on Bauhaus Brutalist principles.\n\nPortfolio: https://beacons.ai/cody.vdb\nGitHub: https://github.com/binhvo05\n\nLooking forward to connecting.\n\nBest regards,\nVõ Duy Bình (coDY)`
+        `Greetings,\n\nI am reaching out regarding IT PM/BA/PO, Software Engineering, or AI Automation opportunities. I am a final-year Software Engineering student at Hoa Sen University (GPA 3.2/4.0, IELTS 6.0, MOS).\n\nPortfolio: https://www.voduybinh272005.me/\nCV Hub: https://dybinh2k5.github.io/CV-IT-/\nGitHub: https://github.com/DYBInh2k5\n\nLooking forward to connecting.\n\nBest regards,\nVõ Duy Bình (coDY)`
       );
     } else if (type === 'collab') {
       setComposeSubject('[Technical Protocol] Architectural Collaboration Inquiry');

@@ -12,18 +12,17 @@ const getOfflineResponse = (query: string): string => {
     norm.includes("là ai") ||
     norm.includes("tên gì") ||
     norm.includes("cody") ||
-    norm.includes("vũ duy bình") ||
     norm.includes("võ duy bình") ||
     norm.includes("yourself") ||
     norm.includes("tiểu sử")
   ) {
-    return `🤖 [HỆ THỐNG PHÂN TÍCH] KHỞI TẠO HỒ SƠ CODY:
+    return `🤖 [HỆ THỐNG PHÂN TÍCH] KHỞI TẠO HỒ SƠ CODY:
 - HỌ VÀ TÊN: ${PERSONAL_INFO.fullName} (coDY)
-- ĐỊNH HƯỚNG: Sinh viên Công nghệ Phần mềm, Kỹ sư tích hợp AI, Nhà phát triển tự động hóa truyền thông (Media Automation).
+- ĐỊNH HƯỚNG: IT PM / BA / PO, Lập trình viên Full-Stack & Flutter, AI & Automation Builder.
 - NGÀY SINH: ${PERSONAL_INFO.birthday}
 - NƠI CƯ TRÚ: ${PERSONAL_INFO.location}
-- TRẠNG THÁI: Đang tích cực kiến tạo hệ thống Full-stack bền vững và các tác tử AI chuyên sâu.
-- TIỂU SỬ: coDY kết hợp sự chuẩn xác hình học của phong cách Kiến trúc Thô mộc Bauhaus với sức mạnh tối tân từ các đường ống dữ liệu dựa trên AI.
+- HỌC VẤN: Đại học Hoa Sen — Kỹ thuật Phần mềm (10/2023 – 12/2026, GPA 3.2/4.0, dự kiến tốt nghiệp 03/2027).
+- PORTFOLIO: ${PERSONAL_INFO.socials.portfolio} | CV HUB: ${PERSONAL_INFO.socials.cvHub}
 
 "HÌNH DÁNG TUÂN THEO CÔNG NĂNG. ÍT HƠN LÀ NHIỀU HƠN (LESS IS MORE)."`;
   }
@@ -39,19 +38,19 @@ const getOfflineResponse = (query: string): string => {
     norm.includes("ngoại ngữ") ||
     norm.includes("ngôn ngữ") ||
     norm.includes("ielts") ||
-    norm.includes("toeic")
+    norm.includes("mos") ||
+    norm.includes("gpa")
   ) {
-    return `📚 [HỆ THỐNG PHÂN TÍCH] THÔNG TIN HỌC VẤN & NGÔN NGỮ:
-- CHUYÊN NGÀNH: Công nghệ Phần mềm
-- ĐẠI HỌC: Đại học Hoa Sen (HSU), TP. Hồ Chí Minh.
-- HỆ SINH THÁI NGÔN NGỮ:
-  * Tiếng Việt: Bản xứ (Native)
-  * Tiếng Anh: IELTS 6.0 / TOEIC 650
-  * Tiếng Trung: HSK 3
-  * Tiếng Nhật: JLPT N5
-  * Tiếng Hàn: TOPIK 1
-
-Những cấu trúc kiên cố luôn được xây dựng trên nền móng ngôn ngữ vững chắc.`;
+    return `📚 [HỆ THỐNG PHÂN TÍCH] THÔNG TIN HỌC VẤN, CHỨNG CHỈ & NGOẠI NGỮ:
+- CHUYÊN NGÀNH: Kỹ thuật Phần mềm (Software Engineering)
+- ĐẠI HỌC: Đại học Hoa Sen (HSU), TP. Hồ Chí Minh
+- THỜI GIAN: 10/2023 – 12/2026 (Dự kiến tốt nghiệp: ${PERSONAL_INFO.expectedGraduation})
+- GPA: ${PERSONAL_INFO.gpa}
+- CHỨNG CHỈ: ${PERSONAL_INFO.certifications.join(", ")}
+- NGOẠI NGỮ:
+  * Tiếng Việt: Bản ngữ (Native)
+  * Tiếng Anh: IELTS 6.0
+- HỆ SINH THÁI THÀNH THẠO: ${PERSONAL_INFO.techEcosystem.join(", ")}`;
   }
 
   // 3. Experience Details
@@ -62,13 +61,16 @@ Những cấu trúc kiên cố luôn được xây dựng trên nền móng ngô
     norm.includes("công ty") ||
     norm.includes("intern") ||
     norm.includes("lịch sử") ||
-    norm.includes("freelance") ||
-    norm.includes("ống ngắm")
+    norm.includes("reputyze") ||
+    norm.includes("viewfinder") ||
+    norm.includes("fbnc") ||
+    norm.includes("inkdev") ||
+    norm.includes("microsoft")
   ) {
     const list = EXPERIENCE.map(
-      (exp) => `  * Vị trí ${exp.role.toUpperCase()} tại ${exp.company.toUpperCase()} (${exp.period}):\n    ${exp.description}`
+      (exp) => `  * ${exp.role.toUpperCase()} tại ${exp.company.toUpperCase()} (${exp.period}):\n    ${exp.description}`
     ).join("\n\n");
-    return `💼 [HỆ THỐNG PHÂN TÍCH] HÀNH TRÌNH CHUYÊN NGHIỆP:
+    return `💼 [HỆ THỐNG PHÂN TÍCH] HÀNH TRÌNH CHUYÊN NGHIỆP:
 
 ${list}
 
@@ -88,11 +90,11 @@ ${list}
     const list = PROJECTS.map(
       (p) => `  * ${p.title.toUpperCase()} [${p.category.toUpperCase()}]\n    - Slogan: ${p.tagline}\n    - Mô tả: ${p.description}\n    - Công nghệ cốt lõi: ${p.tech.join(", ")}`
     ).join("\n\n");
-    return `🚀 [HỆ THỐNG PHÂN TÍCH] DANH SÁCH DỰ ÁN KIẾN TẠO:
+    return `🚀 [HỆ THỐNG PHÂN TÍCH] DANH SÁCH DỰ ÁN KIẾN TẠO:
 
 ${list}
 
-Xem thêm các mã nguồn dự án tại GitHub của coDY: ${PERSONAL_INFO.socials.github}`;
+Xem thêm mã nguồn tại GitHub của coDY: ${PERSONAL_INFO.socials.github}`;
   }
 
   // 5. Skills Details
@@ -103,23 +105,28 @@ Xem thêm các mã nguồn dự án tại GitHub của coDY: ${PERSONAL_INFO.soc
     norm.includes("stack") ||
     norm.includes("lập trình") ||
     norm.includes("programming") ||
-    norm.includes("ngôn ngữ lập trình") ||
     norm.includes("ai tool") ||
     norm.includes("python") ||
-    norm.includes("react")
+    norm.includes("react") ||
+    norm.includes("flutter") ||
+    norm.includes("n8n")
   ) {
-    return `🛠️ [HỆ THỐNG PHÂN TÍCH] NĂNG LỰC ĐƯỜNG ỐNG DỮ LIỆU:
+    return `🛠️ [HỆ THỐNG PHÂN TÍCH] NĂNG LỰC CHUYÊN MÔN:
 
-- CÔNG NGHỆ & WEB STACK:
+- PM / PO / BA:
+  ${SKILLS.pm_ba.join(" // ")}
+
+- WEB / MOBILE / BACKEND / DB:
   ${SKILLS.tech.join(" // ")}
 
-- KIẾN TRÚC HỆ THỐNG TRÍ TUỆ NHÂN TẠO:
+- AI & WORKFLOW AUTOMATION:
   ${SKILLS.ai.join(" // ")}
 
-- SÁNG TẠO HÌNH ẢNH & TRUYỀN THÔNG:
-  ${SKILLS.creative.join(" // ")}
+- QA / DATA / OFFICE:
+  ${SKILLS.qa_data.join(" // ")}
 
-Mọi yếu tố đều được thiết kế mô đun hóa chuẩn chỉnh.`;
+- CREATIVE & MEDIA SUPPORT:
+  ${SKILLS.creative.join(" // ")}`;
   }
 
   // 6. Contact details
@@ -134,20 +141,22 @@ Mọi yếu tố đều được thiết kế mô đun hóa chuẩn chỉnh.`;
     norm.includes("social") ||
     norm.includes("facebook") ||
     norm.includes("github") ||
-    norm.includes("linkedin")
+    norm.includes("linkedin") ||
+    norm.includes("cv")
   ) {
-    return `📞 [HỆ THỐNG PHÂN TÍCH] PHƯƠNG THỨC LIÊN LẠC CHÍNH THỨC:
-- THƯ ĐIỆN TỬ: ${PERSONAL_INFO.email}
-- EMAIL DỰ PHÒNG: binhvo20055@gmail.com
+    return `📞 [HỆ THỐNG PHÂN TÍCH] PHƯƠNG THỨC LIÊN LẠC CHÍNH THỨC:
+- EMAIL: ${PERSONAL_INFO.email}
 - ĐIỆN THOẠI / ZALO: ${PERSONAL_INFO.phone}
-- KÊNH TRUYỀN THÔNG ĐANG HOẠT ĐỘNG:
+- PORTFOLIO: ${PERSONAL_INFO.socials.portfolio}
+- CV HUB: ${PERSONAL_INFO.socials.cvHub}
+- KÊNH ĐANG HOẠT ĐỘNG:
   * GitHub: ${PERSONAL_INFO.socials.github}
+  * GitHub Work: ${PERSONAL_INFO.socials.githubWork}
+  * GitLab: ${PERSONAL_INFO.socials.gitlab}
   * LinkedIn: ${PERSONAL_INFO.socials.linkedin}
-  * Facebook: ${PERSONAL_INFO.socials.facebook}
-  * Instagram: ${PERSONAL_INFO.socials.instagram}
-  * Beacons Registry: ${PERSONAL_INFO.socials.beacons}
+  * Beacons: ${PERSONAL_INFO.socials.beacons}
 
-Hệ thống luôn sẵn sàng tiếp nhận các cấu hình hợp tác mới.`;
+Hệ thống luôn sẵn sàng tiếp nhận các cơ hội hợp tác mới.`;
   }
 
   // 7. Draft Mode details
@@ -281,8 +290,9 @@ export const searchWithGoogleGrounding = async (query: string): Promise<{
   return {
     text: `HỆ THỐNG TRA CỨU GOOGLE GROUNDING (NGOẠI TUYẾN):\nTruy vấn: "${query}"\n\nDữ liệu xác thực từ mạng lưới cho thấy Võ Duy Bình (coDY) thiết lập hệ thống chuẩn Bauhaus với khả năng tích hợp Google Search Grounding và các mô hình Gemini 3.5 Flash / Gemini 3.1 Pro một cách toàn diện.`,
     sources: [
-      { title: "Google Cloud Gemini Grounding Docs", url: "https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/ground-with-google-search" },
-      { title: "coDY Portfolio Official Registry", url: "https://beacons.ai/cody.vdb" }
+      { title: "coDY Portfolio", url: PERSONAL_INFO.socials.portfolio },
+      { title: "coDY CV Hub", url: PERSONAL_INFO.socials.cvHub },
+      { title: "coDY Beacons", url: PERSONAL_INFO.socials.beacons }
     ]
   };
 };

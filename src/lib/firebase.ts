@@ -98,17 +98,62 @@ export const WORKSPACE_CALENDAR_SCOPES = [
   'https://www.googleapis.com/auth/calendar.settings.readonly'
 ];
 
+export const WORKSPACE_CHAT_SCOPES = [
+  'https://www.googleapis.com/auth/chat.admin.delete',
+  'https://www.googleapis.com/auth/chat.admin.memberships',
+  'https://www.googleapis.com/auth/chat.admin.memberships.readonly',
+  'https://www.googleapis.com/auth/chat.admin.spaces',
+  'https://www.googleapis.com/auth/chat.admin.spaces.readonly',
+  'https://www.googleapis.com/auth/chat.customemojis',
+  'https://www.googleapis.com/auth/chat.customemojis.readonly',
+  'https://www.googleapis.com/auth/chat.delete',
+  'https://www.googleapis.com/auth/chat.memberships',
+  'https://www.googleapis.com/auth/chat.memberships.app',
+  'https://www.googleapis.com/auth/chat.memberships.readonly',
+  'https://www.googleapis.com/auth/chat.messages',
+  'https://www.googleapis.com/auth/chat.messages.create',
+  'https://www.googleapis.com/auth/chat.messages.reactions',
+  'https://www.googleapis.com/auth/chat.messages.reactions.create',
+  'https://www.googleapis.com/auth/chat.messages.reactions.readonly',
+  'https://www.googleapis.com/auth/chat.messages.readonly',
+  'https://www.googleapis.com/auth/chat.spaces',
+  'https://www.googleapis.com/auth/chat.spaces.create',
+  'https://www.googleapis.com/auth/chat.spaces.readonly',
+  'https://www.googleapis.com/auth/chat.users.readstate',
+  'https://www.googleapis.com/auth/chat.users.readstate.readonly',
+  'https://www.googleapis.com/auth/chat.users.sections',
+  'https://www.googleapis.com/auth/chat.users.sections.readonly',
+  'https://www.googleapis.com/auth/chat.users.spacesettings'
+];
+
+export const WORKSPACE_TASKS_SCOPES = [
+  'https://www.googleapis.com/auth/tasks',
+  'https://www.googleapis.com/auth/tasks.readonly'
+];
+
 export const ALL_WORKSPACE_SCOPES = [
   ...WORKSPACE_DOCS_SCOPES,
   ...WORKSPACE_DRIVE_SCOPES,
   ...WORKSPACE_SHEETS_SCOPES,
   ...WORKSPACE_GMAIL_SCOPES,
-  ...WORKSPACE_CALENDAR_SCOPES
+  ...WORKSPACE_CALENDAR_SCOPES,
+  ...WORKSPACE_CHAT_SCOPES,
+  ...WORKSPACE_TASKS_SCOPES
 ];
 
 export const googleProvider = new GoogleAuthProvider();
 ALL_WORKSPACE_SCOPES.forEach(scope => {
   googleProvider.addScope(scope);
+});
+
+export const googleChatProvider = new GoogleAuthProvider();
+WORKSPACE_CHAT_SCOPES.forEach(scope => {
+  googleChatProvider.addScope(scope);
+});
+
+export const googleTasksProvider = new GoogleAuthProvider();
+WORKSPACE_TASKS_SCOPES.forEach(scope => {
+  googleTasksProvider.addScope(scope);
 });
 
 // Flag to indicate if we are in the middle of a sign-in flow
@@ -135,10 +180,16 @@ export const initAuth = (
   });
 };
 
-export const googleSignIn = async () => {
+export const googleSignIn = async (scopeMode: boolean | 'all' | 'chat' | 'tasks' = false) => {
   try {
     isSigningIn = true;
-    const result = await signInWithPopup(auth, googleProvider);
+    const provider =
+      scopeMode === true || scopeMode === 'chat'
+        ? googleChatProvider
+        : scopeMode === 'tasks'
+          ? googleTasksProvider
+          : googleProvider;
+    const result = await signInWithPopup(auth, provider);
     const credential = GoogleAuthProvider.credentialFromResult(result);
     if (!credential?.accessToken) {
       console.warn('No OAuth access token in credential result');
@@ -158,7 +209,7 @@ export const googleSignIn = async () => {
   }
 };
 
-export const loginWithGoogle = googleSignIn;
+export const loginWithGoogle = () => googleSignIn(false);
 
 export const getAccessToken = async (): Promise<string | null> => {
   return cachedAccessToken;

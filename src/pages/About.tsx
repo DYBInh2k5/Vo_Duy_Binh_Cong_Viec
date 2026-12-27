@@ -58,13 +58,37 @@ const About = () => {
               <p className="text-xl font-bold leading-relaxed">
                 {t('about.intro')}
               </p>
-              <div className="grid grid-cols-2 gap-4 text-sm font-black uppercase tracking-widest pt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-black uppercase tracking-widest pt-4">
                 <div className="border-l-4 border-bauhaus-blue pl-4">
                   <span className="text-bauhaus-black/40">{t('about.location')}:</span><br />{PERSONAL_INFO.location}
                 </div>
                 <div className="border-l-4 border-bauhaus-red pl-4">
                   <span className="text-bauhaus-black/40">{t('about.birth')}:</span><br />{PERSONAL_INFO.birthday}
                 </div>
+                <div className="border-l-4 border-bauhaus-yellow pl-4">
+                  <span className="text-bauhaus-black/40">GPA / Graduation:</span><br />{PERSONAL_INFO.gpa} • Expected {PERSONAL_INFO.expectedGraduation}
+                </div>
+                <div className="border-l-4 border-black pl-4">
+                  <span className="text-bauhaus-black/40">Languages & Certs:</span><br />IELTS 6.0 • MOS
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3 pt-4">
+                <a
+                  href={PERSONAL_INFO.socials.portfolio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-black text-white px-4 py-2 border-2 border-black font-black uppercase text-xs tracking-widest hover:bg-bauhaus-yellow hover:text-black transition-all"
+                >
+                  voduybinh272005.me
+                </a>
+                <a
+                  href={PERSONAL_INFO.socials.cvHub}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white text-black px-4 py-2 border-2 border-black font-black uppercase text-xs tracking-widest hover:bg-bauhaus-red hover:text-white transition-all"
+                >
+                  CV Hub (GitHub Pages)
+                </a>
               </div>
             </div>
           </section>
@@ -92,32 +116,41 @@ const About = () => {
       <div className="mt-32 border-4 border-black p-12 bg-bauhaus-black text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-bauhaus-red/20 -mr-32 -mt-32 rounded-full blur-3xl"></div>
         <h2 className="text-5xl font-black uppercase mb-12 tracking-tighter relative z-10">{t('about.stackTitle')}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
-          <div className="space-y-6">
-            <h4 className="text-bauhaus-yellow font-black uppercase tracking-[0.2em] text-sm">Engineering</h4>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 relative z-10">
+          <div className="space-y-4">
+            <h4 className="text-bauhaus-yellow font-black uppercase tracking-[0.2em] text-sm">PM / BA / PO</h4>
             <ul className="space-y-2 font-bold uppercase text-xs tracking-widest">
-              <li>Full Stack Web</li>
-              <li>Mobile Cross-platform</li>
-              <li>Cloud Architecture</li>
-              <li>API Architecture</li>
+              <li>Product Discovery</li>
+              <li>BRD / PRD / SRS & Stories</li>
+              <li>MoSCoW / RICE</li>
+              <li>Agile/Scrum & UAT</li>
             </ul>
           </div>
-          <div className="space-y-6">
-            <h4 className="text-bauhaus-red font-black uppercase tracking-[0.2em] text-sm">Artificial Intelligence</h4>
+          <div className="space-y-4">
+            <h4 className="text-bauhaus-red font-black uppercase tracking-[0.2em] text-sm">Web & Mobile Dev</h4>
             <ul className="space-y-2 font-bold uppercase text-xs tracking-widest">
-              <li>LLM Engineering</li>
-              <li>Deep Learning</li>
-              <li>Creative Automation</li>
-              <li>AI Content Strategy</li>
+              <li>React / Next.js / TypeScript</li>
+              <li>Node.js / Express / REST API</li>
+              <li>Neon PostgreSQL / Supabase</li>
+              <li>Flutter / Dart (Android & iOS)</li>
             </ul>
           </div>
-          <div className="space-y-6">
-            <h4 className="text-bauhaus-blue font-black uppercase tracking-[0.2em] text-sm">Communications</h4>
+          <div className="space-y-4">
+            <h4 className="text-bauhaus-blue font-black uppercase tracking-[0.2em] text-sm">AI & Automation</h4>
             <ul className="space-y-2 font-bold uppercase text-xs tracking-widest">
-              <li>Digital Marketing</li>
-              <li>Personal Branding</li>
-              <li>Video Production</li>
-              <li>Content Creation</li>
+              <li>n8n Workflow Automation</li>
+              <li>RAG (OpenAI + Pinecone)</li>
+              <li>Python / Deep Learning</li>
+              <li>Cursor / Copilot / Prompting</li>
+            </ul>
+          </div>
+          <div className="space-y-4">
+            <h4 className="text-white font-black uppercase tracking-[0.2em] text-sm">Data / QA / Support</h4>
+            <ul className="space-y-2 font-bold uppercase text-xs tracking-widest">
+              <li>SQL & Advanced Excel (MOS)</li>
+              <li>Test Case & UAT Coordination</li>
+              <li>Playwright / Postman CLI</li>
+              <li>M365 / LAN-WAN / SLA</li>
             </ul>
           </div>
         </div>
@@ -160,11 +193,14 @@ const About = () => {
       <div className="print-only p-8 font-serif">
         <div className="border-b-8 border-black pb-4 mb-8">
           <h1 className="text-6xl font-black uppercase text-black">{PERSONAL_INFO.fullName}</h1>
-          <p className="text-xl font-bold uppercase tracking-widest mt-2">{PERSONAL_INFO.education}</p>
-          <div className="flex gap-4 text-sm mt-4">
+          <p className="text-xl font-bold uppercase tracking-widest mt-2">
+            {PERSONAL_INFO.education} • GPA {PERSONAL_INFO.gpa} • Expected {PERSONAL_INFO.expectedGraduation}
+          </p>
+          <div className="flex flex-wrap gap-4 text-sm mt-4">
              <span>{PERSONAL_INFO.email}</span>
              <span>{PERSONAL_INFO.phone}</span>
              <span>{PERSONAL_INFO.location}</span>
+             <span>{PERSONAL_INFO.socials.portfolio}</span>
           </div>
         </div>
 
@@ -182,19 +218,19 @@ const About = () => {
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-black uppercase border-b-4 border-black mb-4">Technical Stack</h2>
+          <h2 className="text-2xl font-black uppercase border-b-4 border-black mb-4">Core Competencies</h2>
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <h3 className="font-bold uppercase text-sm border-b border-black mb-2">Systems</h3>
-              <p className="text-xs">React, TypeScript, Node.js, Firebase</p>
+              <h3 className="font-bold uppercase text-sm border-b border-black mb-2">PM / BA / PO</h3>
+              <p className="text-xs">Agile/Scrum, Product Discovery, BRD/PRD/SRS, MoSCoW/RICE, UAT, Jira, Notion</p>
             </div>
             <div>
-              <h3 className="font-bold uppercase text-sm border-b border-black mb-2">Intelligence</h3>
-              <p className="text-xs">Gemini API, LLM Engineering, Neural Architectures</p>
+              <h3 className="font-bold uppercase text-sm border-b border-black mb-2">Web / Mobile / AI</h3>
+              <p className="text-xs">React, Next.js 14, TypeScript, Node.js, Neon PostgreSQL, Flutter/Dart, n8n, RAG, Python</p>
             </div>
             <div>
-              <h3 className="font-bold uppercase text-sm border-b border-black mb-2">Philosophy</h3>
-              <p className="text-xs">Bauhaus Design, Grid Logic, Minimalism</p>
+              <h3 className="font-bold uppercase text-sm border-b border-black mb-2">Certifications & Languages</h3>
+              <p className="text-xs">{PERSONAL_INFO.languages.join(' • ')} • {PERSONAL_INFO.certifications.join(', ')}</p>
             </div>
           </div>
         </section>

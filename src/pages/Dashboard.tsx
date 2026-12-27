@@ -4,6 +4,7 @@ import { Database, Zap, Cpu, Activity, Github, Globe, Server, TrendingUp, Trendi
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { db } from '../lib/firebase';
 import { collection, getDocs } from 'firebase/firestore';
+import { ProjectMetricsDashboard } from '../components/ProjectMetricsDashboard';
 
 const data = [
   { name: '00:00', traffic: 400 },
@@ -161,6 +162,11 @@ const Dashboard = () => {
             <p className="text-[10px] font-bold text-gray-400 mt-1 uppercase italic tracking-tighter leading-none">NO THREATS DETECTED IN SECTOR 7G</p>
           </div>
         </div>
+      </div>
+
+      {/* Project Metrics Visualization Dashboard (Recharts) */}
+      <div className="mb-16">
+        <ProjectMetricsDashboard />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">

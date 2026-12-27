@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { PROJECTS as ALL_PROJECTS } from '../constants';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Star, ArrowRight, Github, ExternalLink, GitBranch, RefreshCw } from 'lucide-react';
+import { Star, ArrowRight, Github, ExternalLink, GitBranch, RefreshCw, BarChart3 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSEO } from '../hooks/useSEO';
 import { useAuth } from '../context/AuthContext';
+import { ProjectMetricsDashboard } from '../components/ProjectMetricsDashboard';
 
 const Projects = () => {
   const { t } = useTranslation();
@@ -13,7 +14,8 @@ const Projects = () => {
   const [filter, setFilter] = React.useState('ALL');
   const [repos, setRepos] = useState<any[]>([]);
   const [reposLoading, setReposLoading] = useState(true);
-  const categories = ['ALL', 'AI', 'WEB', 'MOBILE'];
+  const [showMetrics, setShowMetrics] = useState(false);
+  const categories = ['ALL', 'AI', 'WEB', 'MOBILE', 'PM/BA', 'GAME'];
 
   useSEO({
     title: 'Projects Archive',
@@ -51,22 +53,39 @@ const Projects = () => {
         </h1>
         
         {/* Filters */}
-        <div className="flex flex-wrap gap-sm">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`px-8 py-3 border-4 border-black font-bold uppercase text-sm hard-shadow transition-all active:translate-x-1 active:translate-y-1 active:shadow-none ${
-                filter === cat 
-                  ? 'bg-bauhaus-red text-white' 
-                  : 'bg-white text-black hover:bg-bauhaus-yellow'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-sm">
+          <div className="flex flex-wrap gap-sm">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setFilter(cat)}
+                className={`px-8 py-3 border-4 border-black font-bold uppercase text-sm hard-shadow transition-all active:translate-x-1 active:translate-y-1 active:shadow-none ${
+                  filter === cat 
+                    ? 'bg-bauhaus-red text-white' 
+                    : 'bg-white text-black hover:bg-bauhaus-yellow'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={() => setShowMetrics((prev) => !prev)}
+            className={`px-6 py-3 border-4 border-black font-black uppercase text-sm hard-shadow transition-all active:translate-x-1 active:translate-y-1 active:shadow-none flex items-center gap-2 ${
+              showMetrics ? 'bg-black text-bauhaus-yellow' : 'bg-bauhaus-yellow text-black hover:bg-bauhaus-blue hover:text-white'
+            }`}
+          >
+            <BarChart3 size={18} /> {showMetrics ? 'Hide Metrics' : 'Metrics Dashboard'}
+          </button>
         </div>
       </header>
+
+      {/* Collapsible Recharts Project Metrics Dashboard */}
+      {showMetrics && (
+        <div className="mb-16 p-6 sm:p-8 border-4 border-black bg-bauhaus-off-white hard-shadow">
+          <ProjectMetricsDashboard compact />
+        </div>
+      )}
 
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-lg mt-lg">
@@ -138,13 +157,37 @@ const Projects = () => {
                   <p className={`text-bauhaus-black/70 leading-relaxed ${isLarge ? 'text-xl max-w-2xl' : 'text-md'} flex-grow`}>
                     {project.description}
                   </p>
-                  <Link 
-                    to={`/projects/${project.id}`} 
-                    className="mt-6 flex justify-between items-center group-hover:translate-x-2 transition-all"
-                  >
-                    <span className="font-bold text-bauhaus-red uppercase underline decoration-2 underline-offset-4 tracking-widest text-xs">Read Case Study_</span>
-                    <ArrowRight size={24} className="text-black" />
-                  </Link>
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                    <Link 
+                      to={`/projects/${project.id}`} 
+                      className="flex items-center gap-2 group-hover:translate-x-1 transition-all"
+                    >
+                      <span className="font-bold text-bauhaus-red uppercase underline decoration-2 underline-offset-4 tracking-widest text-xs">Read Case Study_</span>
+                      <ArrowRight size={20} className="text-black" />
+                    </Link>
+                    <div className="flex items-center gap-2">
+                      {project.repo && (
+                        <a
+                          href={project.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="border-2 border-black px-2.5 py-1 text-[10px] font-black uppercase bg-bauhaus-off-white hover:bg-black hover:text-white transition-colors flex items-center gap-1"
+                        >
+                          <Github size={12} /> Repo
+                        </a>
+                      )}
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="border-2 border-black px-2.5 py-1 text-[10px] font-black uppercase bg-bauhaus-yellow text-black hover:bg-bauhaus-blue hover:text-white transition-colors flex items-center gap-1"
+                        >
+                          <ExternalLink size={12} /> Live
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </div>
                 
                 {/* Bottom animated bar */}

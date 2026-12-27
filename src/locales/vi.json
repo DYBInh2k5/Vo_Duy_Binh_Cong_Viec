@@ -15,6 +15,8 @@
     "sheets": "Kho Google Sheets",
     "gmail": "Trạm Thư Gmail",
     "calendar": "Lịch Google Calendar",
+    "chat": "Google Chat Spaces",
+    "tasks": "Google Tasks",
     "dashboard": "Điều khiển",
     "guestbook": "Lưu bút",
     "rubik": "Khối Rubik",
@@ -23,8 +25,8 @@
     "admin": "Quản trị"
   },
   "hero": {
-    "title": "NHÀ THIẾT KẾ & KỸ SƯ",
-    "subtitle": "KẾT NỐI KHOẢNG CÁCH GIỮA TRỰC GIÁC CON NGƯỜI VÀ TRÍ TUỆ MÁY TÍNH."
+    "title": "IT PM / BA / PO & KỸ SƯ",
+    "subtitle": "LẬP TRÌNH VIÊN FULL-STACK & FLUTTER | XÂY DỰNG AI & AUTOMATION."
   },
   "common": {
     "viewProject": "Xem dự án",
@@ -40,18 +42,19 @@
   "about": {
     "hero": "VÕ DUY BÌNH\n(coDY)",
     "profileProtocol": "Hồ sơ cá nhân",
-    "intro": "Tôi là Võ Duy Bình, sinh viên ngành Công nghệ phần mềm tại Đại học Hoa Sen. Kết hợp kỹ thuật lập trình với tự động hóa sáng tạo, tôi tái định nghĩa ranh giới của kiến trúc kỹ thuật số.",
+    "intro": "Tôi là Võ Duy Bình (coDY), sinh viên năm cuối ngành Kỹ thuật Phần mềm tại Đại học Hoa Sen (10/2023 – 12/2026, GPA 3.2/4.0, dự kiến tốt nghiệp 03/2027). Kết hợp quản lý dự án IT PM/BA/PO, lập trình Full-Stack & Flutter và tự động hóa AI (n8n/RAG), tôi đưa sản phẩm từ khảo sát yêu cầu đến vận hành thực tế.",
     "location": "Vị trí",
     "birth": "Ngày sinh",
+    "educationTitle": "Học vấn & Chứng chỉ",
     "philosophyTitle": "Triết lý",
-    "philosophy": "Tinh giản đến cốt lõi. Cấu trúc dựa trên hệ thống lưới. Chuyển đổi các mô hình phức tạp thành sự rõ ràng về chức năng.",
+    "philosophy": "Tinh giản đến cốt lõi. Cấu trúc dựa trên hệ thống lưới. Biến yêu cầu phức tạp thành sản phẩm phần mềm tin cậy.",
     "goalsTitle": "Mục tiêu",
-    "goals": "Xây dựng hệ sinh thái đa nền tảng sử dụng AI, mã nguồn và các chiến lược marketing cấu trúc.",
-    "stackTitle": "Nền tảng kỹ thuật & AI"
+    "goals": "Sẵn sàng cho các vị trí IT PM/BA/PO, Full-Stack, Front-end, Flutter, AI & Automation, QA/Data (on-site / hybrid / remote).",
+    "stackTitle": "Trụ cột năng lực & Công nghệ"
   },
   "experience": {
     "hero": "LỘ TRÌNH\nKINH NGHIỆM",
-    "subtitle": "Một sự tiến triển không tuyến tính của kỹ thuật sáng tạo, mã kiến trúc và giải quyết vấn đề cấu trúc.",
+    "subtitle": "Lịch sử làm việc thực tế qua các vai trò IT PM/BA/PO, AI Automation, Data Analyst, Flutter Mobile, Front-end Developer và IT Helpdesk.",
     "clickHint": "Bấm vào từng ô công ty để xem chi tiết các dự án & công việc đã thực hiện",
     "viewProjects": "Xem dự án & công việc",
     "projectsLogged": "DỰ ÁN ĐÃ GHI NHẬN",

@@ -401,34 +401,37 @@ export async function exportResumeToGoogleDoc(
   experience: any[]
 ): Promise<GoogleDocDetail> {
   const timestamp = new Date().toISOString().substring(0, 10);
-  const title = `CV // VÕ DUY BÌNH (coDY) - SOFTWARE ARCHITECT [${timestamp}]`;
+  const title = `CV // VÕ DUY BÌNH (coDY) - IT PM/BA/PO & SOFTWARE ENGINEER [${timestamp}]`;
 
   const resumeText = `
 ================================================================================
 VÕ DUY BÌNH (coDY)
-Software Technology | Fullstack Developer & AI Engineer
-Ho Chi Minh City, Vietnam
+IT PM / BA / PO | Full-Stack & Flutter Developer | AI & Automation Builder
+${personalInfo.location}
 Email: ${personalInfo.email} | Phone: ${personalInfo.phone}
+Portfolio: ${personalInfo.socials.portfolio} | CV Hub: ${personalInfo.socials.cvHub}
 GitHub: ${personalInfo.socials.github} | LinkedIn: ${personalInfo.socials.linkedin}
 ================================================================================
 
-I. PHILOSOPHY & EXECUTIVE SUMMARY
+I. PROFILE SUMMARY
 --------------------------------------------------------------------------------
-"Reduction to essence. Form follows function."
-Software Technology student at Hoa Sen University synthesizing technical engineering
-with creative automation, AI agents, and resilient fullstack ecosystems.
+Final-year Software Engineering student at Hoa Sen University (GPA ${personalInfo.gpa},
+expected graduation ${personalInfo.expectedGraduation}) combining IT PM/BA/PO delivery,
+full-stack & Flutter development, and n8n/RAG AI workflow automation.
 
 II. EDUCATION
 --------------------------------------------------------------------------------
 • ${personalInfo.education}
-• High School Diploma - Specialized in Mathematics & Informatics
+• Expected Graduation: ${personalInfo.expectedGraduation} | GPA: ${personalInfo.gpa}
 • Languages: ${personalInfo.languages.join(' | ')}
+• Certifications: ${(personalInfo.certifications || ['MOS (Microsoft Office Specialist)']).join(' | ')}
 
-III. TECHNICAL SPECTRUM & CAPABILITIES
+III. SKILLS & TECH STACK
 --------------------------------------------------------------------------------
-• Core Engineering: ${skills.tech.join(', ')}
-• AI & Neural Models: ${skills.ai.join(', ')}
-• Creative & Systems: ${skills.creative.join(', ')}
+• PM / BA / PO: ${(skills.pm_ba || []).join(', ')}
+• Web / Mobile / Backend / DB: ${(skills.tech || []).join(', ')}
+• AI & Automation: ${(skills.ai || []).join(', ')}
+• QA / Data & Office: ${(skills.qa_data || []).join(', ')}
 
 IV. PROFESSIONAL EXPERIENCE & CHRONOLOGY
 --------------------------------------------------------------------------------
@@ -442,14 +445,13 @@ Overview: ${exp.description}
   )
   .join('\n')}
 
-V. KEY CERTIFICATIONS & COMPETENCIES
+V. TECH ECOSYSTEM & KEY COMPETENCIES
 --------------------------------------------------------------------------------
-• Google Cloud & Workspace API Integrations
-• Full-Stack TypeScript / Node.js / React / Next.js
-• Deep Generative AI Workflows (Gemini SDK & Agentic Systems)
+• ${(personalInfo.techEcosystem || ['Microsoft (M365, Azure)', 'Google Workspace', 'Apple / iOS']).join(' | ')}
+• MOS (Microsoft Office Specialist) | IELTS 6.0
 
 ================================================================================
-Generated via coDY Neural Portfolio System // Google Docs Studio Protocol
+Generated via coDY Portfolio System // Google Docs Studio Protocol
 `;
 
   return await createGoogleDoc(accessToken, title, resumeText);

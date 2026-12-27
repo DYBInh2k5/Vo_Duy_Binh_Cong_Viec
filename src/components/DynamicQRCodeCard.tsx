@@ -13,7 +13,7 @@ export const DynamicQRCodeCard: React.FC<DynamicQRCodeCardProps> = ({
   themeColor = 'bauhaus-red'
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [url, setUrl] = useState<string>(defaultUrl || 'https://beacons.ai/cody.vdb');
+  const [url, setUrl] = useState<string>(defaultUrl || PERSONAL_INFO.socials.portfolio);
   const [customInput, setCustomInput] = useState<string>('');
   const [showCustom, setShowCustom] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
@@ -135,11 +135,11 @@ export const DynamicQRCodeCard: React.FC<DynamicQRCodeCardProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button
                   onClick={() => {
-                    setUrl('https://beacons.ai/cody.vdb');
+                    setUrl(PERSONAL_INFO.socials.portfolio);
                     setShowCustom(false);
                   }}
                   className={`p-2.5 border-2 border-black text-[10px] font-black text-left uppercase tracking-tighter flex items-center justify-between transition-all ${
-                    url === 'https://beacons.ai/cody.vdb' && !showCustom
+                    url === PERSONAL_INFO.socials.portfolio && !showCustom
                       ? 'bg-bauhaus-yellow text-black'
                       : 'bg-stone-50 hover:bg-stone-100 text-stone-800'
                   }`}

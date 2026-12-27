@@ -106,10 +106,12 @@ const Contact = () => {
             <h3 className="text-3xl font-black uppercase mb-6 tracking-tighter italic">Neural Networks</h3>
             <div className="grid grid-cols-1 gap-4">
               {[
+                { name: 'Portfolio (voduybinh272005.me)', url: PERSONAL_INFO.socials.portfolio },
+                { name: 'CV Hub (GitHub Pages)', url: PERSONAL_INFO.socials.cvHub },
                 { name: 'LinkedIn', url: PERSONAL_INFO.socials.linkedin },
-                { name: 'GitHub', url: PERSONAL_INFO.socials.github },
-                { name: 'Instagram', url: PERSONAL_INFO.socials.instagram },
-                { name: 'Facebook', url: PERSONAL_INFO.socials.facebook }
+                { name: 'GitHub (@DYBInh2k5)', url: PERSONAL_INFO.socials.github },
+                { name: 'GitHub Work (@binhvo20055-cloud)', url: PERSONAL_INFO.socials.githubWork },
+                { name: 'GitLab', url: PERSONAL_INFO.socials.gitlab }
               ].map(social => (
                 <a 
                   key={social.name}
@@ -207,12 +209,13 @@ const Contact = () => {
           {/* Neural Interface Icons */}
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {[
+              { icon: Globe, label: 'Portfolio', url: PERSONAL_INFO.socials.portfolio },
               { icon: Github, label: 'GitHub', url: PERSONAL_INFO.socials.github },
               { icon: Linkedin, label: 'LinkedIn', url: PERSONAL_INFO.socials.linkedin },
               { icon: Instagram, label: 'Instagram', url: PERSONAL_INFO.socials.instagram },
               { icon: Facebook, label: 'Facebook', url: PERSONAL_INFO.socials.facebook },
               { icon: Globe, label: 'Beacons', url: PERSONAL_INFO.socials.beacons },
-              { icon: Video, label: 'TikTok', url: PERSONAL_INFO.socials.tiktok_tech },
+              { icon: Video, label: 'TikTok Tech', url: PERSONAL_INFO.socials.tiktok_tech },
               { icon: Music, label: 'YouTube', url: PERSONAL_INFO.socials.youtube }
             ].map((social, i) => (
               <a 

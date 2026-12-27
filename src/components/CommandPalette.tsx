@@ -225,6 +225,30 @@ export const CommandPalette: React.FC = () => {
       action: () => navigate('/gmail'),
       icon: <Terminal size={14} className="text-bauhaus-red" />
     },
+    {
+      id: 'nav-google-calendar',
+      category: 'WORKSPACE INTEGRATION',
+      title: '18. Google Calendar Timeline [Lịch Google Calendar]',
+      description: 'Inspect sprint schedules, manage events, and attach Meet conference links',
+      action: () => navigate('/calendar'),
+      icon: <Terminal size={14} className="text-bauhaus-blue" />
+    },
+    {
+      id: 'nav-google-chat',
+      category: 'WORKSPACE INTEGRATION',
+      title: '19. Google Chat Spaces [Phòng Trò Chuyện Google Chat]',
+      description: 'Browse Workspace spaces, read threads, add emoji reactions, and send messages',
+      action: () => navigate('/chat'),
+      icon: <Terminal size={14} className="text-bauhaus-yellow" />
+    },
+    {
+      id: 'nav-google-tasks',
+      category: 'WORKSPACE INTEGRATION',
+      title: '20. Google Tasks Protocol [Quản Lý Tác Vụ Google Tasks]',
+      description: 'Organize TaskLists, track due dates, toggle completion status, and manage to-dos',
+      action: () => navigate('/tasks'),
+      icon: <Terminal size={14} className="text-bauhaus-red" />
+    },
 
     // System Utilities
     {

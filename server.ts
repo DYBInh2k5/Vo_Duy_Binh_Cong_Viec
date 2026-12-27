@@ -138,8 +138,8 @@ async function startServer() {
       res.json({
         text: `HỆ THỐNG PHÂN TÍCH (NGOẠI TUYẾN): Tìm kiếm được yêu cầu: "${query}". Trình mô phỏng Gemini tạm thời hoạt động ngoại tuyến để bảo quản lưu lượng truyền dẫn. Võ Duy Bình (coDY) là một nhà kiến tạo công nghệ phần mềm và tích hợp AI thực thụ, có tư duy kiến trúc thô mộc chuẩn mực.`,
         sources: [
-          { title: "coDY Portfolio Registry", url: "https://beacons.ai/cody.vdb" },
-          { title: "coDY GitHub Node", url: "https://github.com/binhvo05" }
+          { title: "coDY Portfolio", url: "https://www.voduybinh272005.me/" },
+          { title: "coDY GitHub Node", url: "https://github.com/DYBInh2k5" }
         ]
       });
     }
@@ -255,7 +255,7 @@ async function startServer() {
     } catch (err: any) {
       console.warn("Cached Query Error caught. Bypassing central API with pre-cached schema:", err);
       res.json({
-        text: `TRUY VẤN CODY BASE: "${(query || "").toUpperCase()}"\n\nHỆ THỐNG MÔ PHỎNG ĐƯỜNG ỐNG BỘ NHỚ ĐỆM:\n- ĐẬM CHẤT CHUẨN XÁC: Các lớp giao diện chính của Vũ Duy Bình được mô đun hóa nghiêm chỉnh.\n- TÍNH TOÀN VẸN: Dữ liệu Firestore được bảo toàn chặt chẽ và lưu hành ngoại tuyến khi cần thiết.\nForm follows function. Less is more.`,
+        text: `TRUY VẤN CODY BASE: "${(query || "").toUpperCase()}"\n\nHỆ THỐNG MÔ PHỎNG ĐƯỜNG ỐNG BỘ NHỚ ĐỆM:\n- ĐẬM CHẤT CHUẨN XÁC: Các lớp giao diện chính của Võ Duy Bình được mô đun hóa nghiêm chỉnh.\n- TÍNH TOÀN VẸN: Dữ liệu Firestore được bảo toàn chặt chẽ và lưu hành ngoại tuyến khi cần thiết.\nForm follows function. Less is more.`,
         cacheStatus: "LOCAL_SIMULATED_CACHE_HIT",
         tokenSize: "45,190 Tokens Simulated",
         latency: "12ms"
@@ -785,11 +785,13 @@ async function startServer() {
         
         KNOWLEDGE BASE:
         - BIRTHDAY: July 02, 2005
-        - LOCATION: KDC Ven Sông, Tân Hưng, Quận 7, TP. Hồ Chí Minh
-        - EDUCATION: Software Technology, Hoa Sen University (HSU)
-        - RECENT ROLE: Project Manager Intern at Reputyze Asia (from August 14, 2026 to present).
-        - STACK: TypeScript, Python, React, Next.js, Node.js, Firebase, Cloud SQL, Gemini API, RAG pipelines.
-        - SPECIALTIES: AI workflow automation, Media Script pipelines, Project Management, Brutalist Web Engineering.
+        - LOCATION: KDC Ven Sông, Quận 7, TP. Hồ Chí Minh
+        - EDUCATION: Software Engineering, Hoa Sen University (10/2023 – 12/2026, GPA 3.2/4.0, expected graduation 03/2027)
+        - CREDENTIALS: IELTS 6.0, MOS (Microsoft Office Specialist)
+        - RECENT ROLE: IT Project Manager / Business Analyst / PO at Reputyze Asia (17 Aug 2026 – 25 Dec 2026; client Menas Group; CRM, HRM, ERP, POS & SaaS app).
+        - EARLIER ROLES: ViewfinderMedia (AI Automation & Video Production Support, 07–09/2025), FBNC (Data Analyst Intern, 03–05/2025), Inkdev Việt Nam (Flutter Intern, 01–02/2025), Microsoft for Startups Program (Front-end Intern, 03–08/2024), IT Helpdesk outsourced to International School HCMC (10–12/2023).
+        - STACK: React, Next.js 14, TypeScript, Tailwind CSS, Node.js, Express.js, Neon PostgreSQL, Supabase, Firebase, Flutter/Dart, Python, n8n, RAG (OpenAI + Pinecone + Supabase).
+        - LINKS: Portfolio https://www.voduybinh272005.me/ | CV Hub https://dybinh2k5.github.io/CV-IT-/ | GitHub https://github.com/DYBInh2k5 | Email binhvo20055@gmail.com | Phone/Zalo 0981 316 779.
         
         OPERATIONAL DIRECTIVES:
         1. Multi-turn dialogue: Maintain the thread context across all user messages.
@@ -865,7 +867,8 @@ async function startServer() {
         responseText = `🌐 [HỆ THỐNG TÌM KIẾM GOOGLE GROUNDING - MÔ PHỎNG NGOẠI TUYẾN]\nTruy vấn: "${lastMessage}"\n\nKết quả xác thực từ Google Search Grounding cho thấy các công nghệ AI thế hệ mới (Gemini 3.5 Flash, React 19, Vite 6) đang đẩy mạnh kiến trúc Zero-Bloat và hỗ trợ Search Grounding trực tiếp trong quá trình suy luận. coDY (Võ Duy Bình) đã tích hợp đầy đủ công cụ Google Search này vào hệ sinh thái của mình.`;
         simulatedSources.push(
           { title: "Google Search Grounding Protocol", url: "https://ai.google.dev/gemini-api/docs/grounding" },
-          { title: "coDY Portfolio Registry & Research Node", url: "https://github.com/binhvo05" }
+          { title: "coDY Portfolio", url: "https://www.voduybinh272005.me/" },
+          { title: "coDY GitHub", url: "https://github.com/DYBInh2k5" }
         );
       } else if (role === "architect") {
         responseText = `🏛️ [KIẾN TRÚC SƯ TRƯỞNG CODY // PHÂN TÍCH HỆ THỐNG - ${targetModel.toUpperCase()}]\n\nYêu cầu phân tích: "${lastMessage}"\n\n1. ĐẶC TẢ KIẾN TRÚC: Cấu trúc sử dụng mô hình hybrid Full-stack (Express backend + Vite React SPA) được chia tầng chặt chẽ.\n2. CƠ SỞ DỮ LIỆU: Phân vùng dữ liệu an toàn dựa trên Firestore RBAC và Zero-Trust Security Rules.\n3. NGUYÊN TẮC THIẾT KẾ: "Form follows function" - Giản lược mọi phụ thuộc không cần thiết để tối ưu hóa thời gian phản hồi dưới 50ms.`;
@@ -879,7 +882,7 @@ async function startServer() {
         } else if (norm.includes("kỹ năng") || norm.includes("skills")) {
           responseText = `🛠️ [CÔNG NGHỆ CỐT LÕI]: TypeScript, Python, React, Node.js, Express, Firebase Firestore, Cloud SQL, Google Gemini SDK (@google/genai).`;
         } else if (norm.includes("liên hệ") || norm.includes("contact")) {
-          responseText = `📞 [KÊNH LIÊN HỆ]:\n- Email: binhvo20055@gmail.com\n- Zalo/SĐT: 0901416972\n- GitHub: https://github.com/binhvo05`;
+          responseText = `📞 [KÊNH LIÊN HỆ]:\n- Email: binhvo20055@gmail.com\n- Zalo/SĐT: 0981 316 779\n- Portfolio: https://www.voduybinh272005.me/\n- CV Hub: https://dybinh2k5.github.io/CV-IT-/\n- GitHub: https://github.com/DYBInh2k5`;
         } else {
           responseText = `👋 KẾT NỐI PROTOCOL THÀNH CÔNG! Tôi là Trí Tuệ Bản Địa đa chế độ của coDY.\n\nBạn có thể hỏi tôi về:\n- 'KIẾN TRÚC DỰ ÁN' (Chế độ Architect - gemini-3.1-pro-preview)\n- 'HỎI ĐÁP TỔNG THỂ' (Chế độ Guide - gemini-3.5-flash)\n- 'TRA CỨU DỮ LIỆU GOOGLE SEARCH' (Search Grounding)\n- 'TRẢ LỜI TỨC THÌ' (Chế độ Speed - gemini-3.1-flash-lite)`;
         }

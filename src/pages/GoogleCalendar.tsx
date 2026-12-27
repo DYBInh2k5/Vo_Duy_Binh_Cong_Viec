@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar as CalendarIcon, Cloud, FileText, Table, Mail, ShieldCheck } from 'lucide-react';
+import { Calendar as CalendarIcon, Cloud, FileText, Table, Mail, MessageSquare, CheckSquare, ShieldCheck } from 'lucide-react';
 import { GoogleCalendarStudio } from '../components/GoogleCalendarStudio';
 import { useSEO } from '../hooks/useSEO';
 
@@ -60,6 +60,20 @@ const GoogleCalendar: React.FC = () => {
                 >
                   <Mail size={14} />
                   <span>Gmail Dispatch</span>
+                </Link>
+                <Link
+                  to="/chat"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 border-2 border-black bg-white hover:bg-stone-100 text-black font-black text-xs uppercase tracking-wider hard-shadow"
+                >
+                  <MessageSquare size={14} />
+                  <span>Google Chat</span>
+                </Link>
+                <Link
+                  to="/tasks"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 border-2 border-black bg-white hover:bg-stone-100 text-black font-black text-xs uppercase tracking-wider hard-shadow"
+                >
+                  <CheckSquare size={14} />
+                  <span>Google Tasks</span>
                 </Link>
               </div>
             </div>

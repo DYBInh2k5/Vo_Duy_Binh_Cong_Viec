@@ -985,7 +985,7 @@ const NeuralLab = () => {
                     <div className="space-y-6 animate-fade-in">
                       {/* --- DYNAMIC QR CODE NETWORKING INTERACTION --- */}
                       <div className="no-print">
-                        <DynamicQRCodeCard defaultUrl="https://beacons.ai/cody.vdb" />
+                        <DynamicQRCodeCard defaultUrl="https://www.voduybinh272005.me/" />
                       </div>
 
                       {/* --- EXPORT AND STYLING CONTROL PANEL (no-print) --- */}
@@ -1206,9 +1206,9 @@ const NeuralLab = () => {
                             <div className="border-2 border-black p-4 bg-[#ff0]/5 text-left md:col-span-1">
                               <span className="text-[9px] font-black uppercase block text-stone-500">[EDUCATION]</span>
                               <h4 className="font-black text-xs uppercase mt-1">HOA SEN UNIVERSITY</h4>
-                              <p className="text-[11px] font-bold mt-1">Software Technology (Công nghệ Phần mềm)</p>
+                              <p className="text-[11px] font-bold mt-1">Software Engineering (Kỹ thuật Phần mềm) — GPA 3.2/4.0</p>
                               <span className="text-[8px] font-mono text-stone-500 block mt-2">
-                                IELTS: 6.0 | HSK: 3 | JLPT: N5
+                                10/2023 – 12/2026 | Expected 03/2027 | IELTS 6.0 | MOS
                               </span>
                             </div>
 
