@@ -13,12 +13,20 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [mode, setMode] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem('portfolio-theme');
-    return (saved as ThemeMode) || 'bauhaus';
+    try {
+      const saved = localStorage.getItem('portfolio-theme');
+      return (saved as ThemeMode) || 'bauhaus';
+    } catch {
+      return 'bauhaus';
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem('portfolio-theme', mode);
+    try {
+      localStorage.setItem('portfolio-theme', mode);
+    } catch {
+      // Ignore storage errors in restricted WebViews
+    }
     
     // Manage class lists for modes
     if (mode === 'draft') {

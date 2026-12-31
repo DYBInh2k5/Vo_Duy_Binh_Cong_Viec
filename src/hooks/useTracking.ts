@@ -5,14 +5,23 @@ import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 
 const SESSION_KEY = 'cody_analytics_session_id';
 
+let memorySessionId: string | null = null;
+
 const getSessionId = (): string => {
   if (typeof window === 'undefined') return 'server';
-  let sid = sessionStorage.getItem(SESSION_KEY);
-  if (!sid) {
-    sid = 'sess_' + Date.now() + '_' + Math.random().toString(36).substring(2, 11);
-    sessionStorage.setItem(SESSION_KEY, sid);
+  try {
+    let sid = sessionStorage.getItem(SESSION_KEY);
+    if (!sid) {
+      sid = 'sess_' + Date.now() + '_' + Math.random().toString(36).substring(2, 11);
+      sessionStorage.setItem(SESSION_KEY, sid);
+    }
+    return sid;
+  } catch {
+    if (!memorySessionId) {
+      memorySessionId = 'sess_' + Date.now() + '_' + Math.random().toString(36).substring(2, 11);
+    }
+    return memorySessionId;
   }
-  return sid;
 };
 
 export const useTracking = () => {

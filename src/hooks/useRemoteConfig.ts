@@ -10,13 +10,15 @@ export function useRemoteConfig() {
   });
 
   useEffect(() => {
+    if (!remoteConfig) return;
+    const rc = remoteConfig;
     const loadConfig = async () => {
       try {
-        await fetchAndActivate(remoteConfig);
+        await fetchAndActivate(rc);
         setConfig({
-          showMaintenance: getValue(remoteConfig, 'show_maintenance_mode').asBoolean(),
-          accentColor: getValue(remoteConfig, 'theme_accent_color').asString(),
-          welcomeMessage: getValue(remoteConfig, 'welcome_message').asString(),
+          showMaintenance: getValue(rc, 'show_maintenance_mode').asBoolean(),
+          accentColor: getValue(rc, 'theme_accent_color').asString(),
+          welcomeMessage: getValue(rc, 'welcome_message').asString(),
         });
       } catch (err) {
         console.error("Remote Config fetch failed", err);

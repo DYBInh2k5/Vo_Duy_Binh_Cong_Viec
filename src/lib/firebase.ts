@@ -2,17 +2,47 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
-import { getRemoteConfig, fetchAndActivate, getValue } from 'firebase/remote-config';
+import { getRemoteConfig, type RemoteConfig } from 'firebase/remote-config';
 import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
-import { getMessaging, getToken, onMessage } from 'firebase/messaging';
+import { getMessaging, type Messaging } from 'firebase/messaging';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, (firebaseConfig as any).firestoreDatabaseId || 'ai-studio-07df5cb2-3923-4d73-bc6c-44543e49350c');
 export const auth = getAuth(app);
 export const storage = getStorage(app);
-export const remoteConfig = getRemoteConfig(app);
-export const messaging = typeof window !== 'undefined' ? getMessaging(app) : null;
+
+let safeRemoteConfig: RemoteConfig | null = null;
+if (typeof window !== 'undefined' && 'indexedDB' in window) {
+  try {
+    safeRemoteConfig = getRemoteConfig(app);
+    safeRemoteConfig.settings.minimumFetchIntervalMillis = 3600000; // 1 hour
+    safeRemoteConfig.defaultConfig = {
+      "show_maintenance_mode": false,
+      "theme_accent_color": "#FFC107",
+      "welcome_message": "Welcome to Bauhaus Lab"
+    };
+  } catch (err) {
+    console.debug('Remote Config unavailable in this browser:', err);
+  }
+}
+export const remoteConfig: RemoteConfig | null = safeRemoteConfig;
+
+let safeMessaging: Messaging | null = null;
+if (
+  typeof window !== 'undefined' &&
+  'Notification' in window &&
+  typeof navigator !== 'undefined' &&
+  'serviceWorker' in navigator &&
+  'PushManager' in window
+) {
+  try {
+    safeMessaging = getMessaging(app);
+  } catch (err) {
+    console.debug('Firebase Messaging unavailable in this browser:', err);
+  }
+}
+export const messaging: Messaging | null = safeMessaging;
 
 // App Check (Security)
 if (typeof window !== 'undefined') {
@@ -26,14 +56,6 @@ if (typeof window !== 'undefined') {
     console.debug("AppCheck initialization notice:", err);
   }
 }
-
-// Remote Config Setup
-remoteConfig.settings.minimumFetchIntervalMillis = 3600000; // 1 hour
-remoteConfig.defaultConfig = {
-  "show_maintenance_mode": false,
-  "theme_accent_color": "#FFC107",
-  "welcome_message": "Welcome to Bauhaus Lab"
-};
 
 export const WORKSPACE_DOCS_SCOPES = [
   'https://www.googleapis.com/auth/documents',
