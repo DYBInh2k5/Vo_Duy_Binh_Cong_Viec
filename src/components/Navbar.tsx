@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { 
   Menu, 
   X, 
@@ -10,13 +10,7 @@ import {
   Bot, 
   LogIn, 
   ChevronDown,
-  Sparkles,
-  Layers,
-  FolderGit2,
-  FileText,
-  User,
-  ExternalLink,
-  Flame
+  Search
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../context/ThemeContext';
@@ -34,6 +28,8 @@ const Navbar: React.FC = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const location = useLocation();
   const navRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
 
   // Close dropdowns on outside click or navigation
   useEffect(() => {
@@ -86,41 +82,42 @@ const Navbar: React.FC = () => {
       ]
     },
     { 
-      id: 'labs',
-      label: t('nav.labs'), 
-      isGrid: true,
-      columns: [
-        {
-          heading: 'AI & CLOUD',
-          links: [
-            { name: t('nav.neuralLab'), path: '/neurallab', badge: 'AI' },
-            { name: t('nav.drive') || 'Google Drive', path: '/drive', badge: 'VAULT' },
-            { name: t('nav.docs') || 'Google Docs', path: '/docs', badge: 'DOCS' },
-            { name: t('nav.sheets') || 'Google Sheets', path: '/sheets', badge: 'SHEETS' },
-            { name: t('nav.gmail') || 'Gmail Dispatch', path: '/gmail', badge: 'GMAIL' },
-            { name: t('nav.calendar') || 'Google Calendar', path: '/calendar', badge: 'CALENDAR' },
-            { name: t('nav.chat') || 'Google Chat', path: '/chat', badge: 'CHAT' },
-            { name: t('nav.tasks') || 'Google Tasks', path: '/tasks', badge: 'TASKS' }
-          ]
-        },
-        {
-          heading: 'INTERACTIVE',
-          links: [
-            { name: t('nav.dashboard'), path: '/dashboard' },
-            { name: t('nav.guestbook'), path: '/guestbook' },
-            { name: t('nav.rubik'), path: '/rubik' },
-            { name: t('nav.playground'), path: '/playground' }
-          ]
-        }
-      ]
-    },
-    { 
       id: 'profile',
       label: t('nav.profile'), 
       links: [
         { name: t('nav.about'), path: '/about', desc: 'Biography & identity' },
         { name: t('nav.experience'), path: '/experience', desc: 'Career & milestones' },
-        { name: t('nav.capabilities'), path: '/capabilities', desc: 'Technical matrix' }
+        { name: t('nav.capabilities'), path: '/capabilities', desc: 'Technical matrix' },
+        { name: t('nav.cv'), path: '/cv', desc: 'Print-ready A4 Bauhaus resume', badge: 'PDF' }
+      ]
+    },
+    { 
+      id: 'labs',
+      label: t('nav.labs'), 
+      isGrid: true,
+      columns: [
+        {
+          heading: 'WORKSPACE / AI',
+          links: [
+            { name: t('nav.neuralLab'), path: '/neurallab', badge: 'AI' },
+            { name: t('nav.drive') || 'Google Drive', path: '/drive', badge: 'DRIVE' },
+            { name: t('nav.docs') || 'Google Docs', path: '/docs', badge: 'DOCS' },
+            { name: t('nav.sheets') || 'Google Sheets', path: '/sheets', badge: 'SHEET' },
+            { name: t('nav.gmail') || 'Gmail Dispatch', path: '/gmail', badge: 'MAIL' },
+            { name: t('nav.calendar') || 'Google Calendar', path: '/calendar', badge: 'CAL' },
+            { name: t('nav.chat') || 'Google Chat', path: '/chat', badge: 'CHAT' },
+            { name: t('nav.tasks') || 'Google Tasks', path: '/tasks', badge: 'TASK' }
+          ]
+        },
+        {
+          heading: 'INTERACTIVE',
+          links: [
+            { name: t('nav.dashboard'), path: '/dashboard', badge: 'STAT' },
+            { name: t('nav.guestbook'), path: '/guestbook' },
+            { name: t('nav.rubik'), path: '/rubik', badge: '3D' },
+            { name: t('nav.playground'), path: '/playground' }
+          ]
+        }
       ]
     },
   ];
@@ -128,9 +125,9 @@ const Navbar: React.FC = () => {
   return (
     <nav 
       ref={navRef}
-      className="sticky top-0 z-50 w-full h-18 lg:h-20 bg-white dark:bg-stone-900 border-b-4 border-black dark:border-white shadow-[0_4px_0_0_#000000] dark:shadow-[0_4px_0_0_#ffffff] transition-colors"
+      className="sticky top-0 z-50 w-full h-[72px] lg:h-20 bg-white dark:bg-[#1C1B1B] border-b-4 border-black dark:border-bauhaus-yellow shadow-[0_4px_0_0_#000000] dark:shadow-[0_4px_0_0_rgba(255,215,0,0.45)] transition-colors"
     >
-      <div className="max-w-7xl mx-auto h-full px-4 lg:px-6 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto h-full px-4 lg:px-6 flex items-center justify-between gap-3">
         
         {/* ================= LEFT: BRAND IDENTITY ================= */}
         <div className="flex items-center gap-6">
@@ -267,18 +264,27 @@ const Navbar: React.FC = () => {
                                   playSound('click');
                                   setActiveDropdown(null);
                                 }}
-                                className={`px-4 py-2.5 flex flex-col transition-colors ${
+                                className={`px-4 py-2.5 flex items-center justify-between gap-2 transition-colors ${
                                   isSelected
                                     ? 'bg-bauhaus-yellow text-black'
                                     : 'text-black dark:text-white hover:bg-bauhaus-red hover:text-white'
                                 }`}
                               >
-                                <span className="font-black uppercase text-xs tracking-tight">
-                                  {link.name}
-                                </span>
-                                {link.desc && (
-                                  <span className={`text-[10px] opacity-75 font-mono ${isSelected ? 'text-black' : 'hover:text-white'}`}>
-                                    {link.desc}
+                                <div className="flex flex-col min-w-0">
+                                  <span className="font-black uppercase text-xs tracking-tight truncate">
+                                    {link.name}
+                                  </span>
+                                  {link.desc && (
+                                    <span className={`text-[10px] opacity-75 font-mono truncate ${isSelected ? 'text-black' : ''}`}>
+                                      {link.desc}
+                                    </span>
+                                  )}
+                                </div>
+                                {link.badge && (
+                                  <span className={`shrink-0 text-[9px] px-1.5 py-0.5 border border-black font-black uppercase ${
+                                    isSelected ? 'bg-black text-white' : 'bg-bauhaus-yellow text-black'
+                                  }`}>
+                                    {link.badge}
                                   </span>
                                 )}
                               </Link>
@@ -295,8 +301,22 @@ const Navbar: React.FC = () => {
         </div>
 
         {/* ================= RIGHT: CONSOLIDATED UTILITIES & ACTIONS ================= */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Command Palette (⌘K) Trigger */}
+          <button
+            onClick={() => {
+              playSound('click');
+              window.dispatchEvent(new CustomEvent('open-command-palette'));
+            }}
+            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 bg-white dark:bg-stone-800 hover:bg-bauhaus-yellow hover:text-black border-2 border-black dark:border-white text-black dark:text-white font-black text-xs uppercase tracking-tight shadow-[2px_2px_0px_black] dark:shadow-[2px_2px_0px_rgba(255,215,0,0.85)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
+            title="Command Palette (Ctrl/Cmd + K)"
+          >
+            <Search size={13} className="shrink-0" />
+            <span className="hidden xl:inline text-[10px] font-mono bg-black text-white dark:bg-bauhaus-yellow dark:text-black px-1 py-0.2">
+              ⌘K
+            </span>
+          </button>
+
           {/* AI CHAT Trigger Button */}
           <button
             onClick={() => {
@@ -514,6 +534,11 @@ const Navbar: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      {/* 3-Color Bauhaus Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
+        className="absolute bottom-[-4px] left-0 right-0 h-1 bg-gradient-to-r from-bauhaus-red via-bauhaus-blue to-bauhaus-yellow pointer-events-none"
+      />
     </nav>
   );
 };

@@ -8,8 +8,10 @@ export default function PushNotificationManager() {
   const [showPrompt, setShowPrompt] = useState(false);
   const [foregroundNotice, setForegroundNotice] = useState<{ title?: string; body?: string } | null>(null);
 
+  const vapidKey = (import.meta as any).env?.VITE_FIREBASE_VAPID_KEY as string | undefined;
+  const hasRealVapidKey = Boolean(vapidKey && !vapidKey.includes('YOUR_PUBLIC_VAPID_KEY'));
   const isSupportedEnv =
-    Boolean(messaging) && typeof window !== 'undefined' && 'Notification' in window;
+    hasRealVapidKey && Boolean(messaging) && typeof window !== 'undefined' && 'Notification' in window;
 
   useEffect(() => {
     if (!messaging || !isSupportedEnv) return;
@@ -32,13 +34,13 @@ export default function PushNotificationManager() {
   }, [isSupportedEnv]);
 
   const requestPermission = async () => {
-    if (!messaging || !isSupportedEnv) return;
+    if (!messaging || !isSupportedEnv || !vapidKey) return;
 
     try {
       const permission = await Notification.requestPermission();
       if (permission === 'granted') {
         const currentToken = await getToken(messaging, {
-          vapidKey: 'YOUR_PUBLIC_VAPID_KEY_HERE'
+          vapidKey
         });
         if (currentToken) {
           setToken(currentToken);

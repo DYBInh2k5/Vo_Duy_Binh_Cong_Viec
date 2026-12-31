@@ -63,8 +63,19 @@ export const CommandPalette: React.FC = () => {
       }
     };
 
+    const handleOpenEvent = () => {
+      setIsOpen(true);
+      setSearch('');
+      setSelectedIndex(0);
+      playDiagnosticBeep(600, 'triangle', 0.12);
+    };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('open-command-palette', handleOpenEvent);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('open-command-palette', handleOpenEvent);
+    };
   }, [isOpen]);
 
   // Command palette focus retention
@@ -94,9 +105,17 @@ export const CommandPalette: React.FC = () => {
       icon: <Terminal size={14} className="text-bauhaus-red" />
     },
     {
+      id: 'nav-cv',
+      category: 'RECRUITER QUICK ACCESS',
+      title: '2. Recruiter 1-Page CV [CV In / Xuất PDF]',
+      description: 'Print-ready Bauhaus A4 summary generated from live portfolio data',
+      action: () => navigate('/cv'),
+      icon: <FileDown size={14} className="text-bauhaus-blue" />
+    },
+    {
       id: 'nav-neurallab',
       category: 'AI METADATA LABS',
-      title: '2. Neural Lab & Dynamic CV [AI & CV Designer]',
+      title: '3. Neural Lab & Dynamic CV [AI & CV Designer]',
       description: 'Generative AI focus editor & live Bauhaus CV generation node',
       action: () => navigate('/neurallab'),
       icon: <Sparkles size={14} className="text-bauhaus-yellow" />
