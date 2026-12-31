@@ -106,15 +106,9 @@ const Home = () => {
           </motion.div>
         </div>
 
-        {/* Hero Right Panel (Desktop 3D Composition) */}
-        <div className="lg:col-span-4 relative h-[460px] hidden lg:block border-4 border-black dark:border-white hard-shadow-lg bg-white overflow-hidden">
+        {/* Hero Right Panel (Frameless Floating 3D Workstation) */}
+        <div className="lg:col-span-4 relative h-[480px] xl:h-[520px] hidden lg:block">
           <ThreeScene />
-          <div className="absolute top-3 left-3 bg-black text-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest z-10 border border-white/40">
-            Interactive 3D Grid
-          </div>
-          <div className="absolute bottom-3 right-3 bg-bauhaus-yellow text-black border-2 border-black px-2 py-0.5 font-black text-[10px] uppercase z-10">
-            HSU · SE · 2026
-          </div>
         </div>
 
         {/* Hero Compact Visual (Mobile & Tablet) */}
