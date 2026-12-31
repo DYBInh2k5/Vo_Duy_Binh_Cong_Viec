@@ -16,14 +16,6 @@
   --color-draft-bg: #FFFFFF;
   --color-draft-line: #000000;
   --color-draft-accent: #0000FF;
-
-  /* Bauhaus structural spacing tokens used across pages */
-  --spacing-base: 1rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 1.5rem;
-  --spacing-lg: 2.5rem;
-  --spacing-xl: 4rem;
-  --spacing-gutter: 2rem;
 }
 
 @layer base {

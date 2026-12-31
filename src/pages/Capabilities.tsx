@@ -6,7 +6,7 @@ const Capabilities = () => {
   return (
     <div className="max-w-7xl mx-auto px-8 pt-24 pb-24">
       {/* Hero Section */}
-      <header className="mb-16 md:mb-xl grid grid-cols-12 gap- gutter">
+      <header className="mb-16 grid grid-cols-12 gap-8">
         <div className="col-span-12 md:col-span-8">
           <h1 className="text-5xl sm:text-7xl md:text-9xl lg:text-[120px] leading-[0.9] font-black text-black uppercase mb-8 tracking-[-0.04em]">
             CAPABILITIES
