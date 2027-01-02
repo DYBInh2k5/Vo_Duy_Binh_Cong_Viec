@@ -1,4 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  doc,
+  getDoc,
+  onSnapshot,
+  runTransaction,
+  setDoc,
+  updateDoc,
+  type Unsubscribe,
+} from 'firebase/firestore';
+import { db } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
 
 export type OnlineGameType = 'chess' | 'xiangqi' | 'caro';
@@ -30,6 +40,23 @@ export interface OnlineRoomSnapshot {
   chat: OnlineChatItem[];
 }
 
+interface FirestoreRoomDoc {
+  id: string;
+  game: OnlineGameType;
+  turn: 'p1' | 'p2';
+  seq: number;
+  movesJson: string;
+  chatJson: string;
+  p1Token?: string | null;
+  p1Name?: string | null;
+  p1ActiveAt?: number | null;
+  p2Token?: string | null;
+  p2Name?: string | null;
+  p2ActiveAt?: number | null;
+  resetBy?: 'p1' | 'p2' | null;
+  updatedAt: number;
+}
+
 interface UseOnlineGameOptions {
   game: OnlineGameType;
   enabled: boolean;
@@ -39,12 +66,23 @@ interface UseOnlineGameOptions {
 
 const TOKEN_STORAGE_KEY = 'bauhaus_game_player_token';
 const NAME_STORAGE_KEY = 'bauhaus_game_player_name';
+const ROOM_COLLECTION = 'game_rooms';
+const PRESENCE_STALE_MS = 65 * 1000;
 
 function makeFallbackToken(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
   }
   return `tok_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
+}
+
+function makeRoomCode(): string {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) {
+    code += alphabet[Math.floor(Math.random() * alphabet.length)];
+  }
+  return code;
 }
 
 function getOrCreatePlayerToken(): string {
@@ -82,9 +120,70 @@ export function getInitialRoomCodeFromUrl(): string | null {
   return null;
 }
 
-function getWsUrl(): string {
-  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  return `${proto}//${window.location.host}/ws/games`;
+function safeParseArray<T>(json: string | undefined): T[] {
+  if (!json) return [];
+  try {
+    const parsed = JSON.parse(json);
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function toSnapshot(data: FirestoreRoomDoc): OnlineRoomSnapshot {
+  const now = Date.now();
+  const moves = safeParseArray<unknown>(data.movesJson);
+  const chat = safeParseArray<OnlineChatItem>(data.chatJson);
+  return {
+    id: data.id,
+    game: data.game,
+    moves,
+    turn: data.turn,
+    seq: data.seq,
+    p1: data.p1Token
+      ? {
+          name: data.p1Name || 'Player 1',
+          connected: Boolean(data.p1ActiveAt && now - data.p1ActiveAt < PRESENCE_STALE_MS),
+        }
+      : null,
+    p2: data.p2Token
+      ? {
+          name: data.p2Name || 'Player 2',
+          connected: Boolean(data.p2ActiveAt && now - data.p2ActiveAt < PRESENCE_STALE_MS),
+        }
+      : null,
+    spectatorCount: 0,
+    chat: chat.slice(-20),
+  };
+}
+
+function resolveRole(data: FirestoreRoomDoc, token: string): PlayerRole {
+  if (data.p1Token === token) return 'p1';
+  if (data.p2Token === token) return 'p2';
+  return 'spectator';
+}
+
+function updateRoomUrl(game: OnlineGameType, roomId: string | null) {
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('play', game);
+    if (roomId) url.searchParams.set('room', roomId);
+    else url.searchParams.delete('room');
+    window.history.replaceState({}, '', url.toString());
+  } catch {
+    // Ignore
+  }
+}
+
+function formatFirestoreError(err: unknown, fallback: string): string {
+  const msg = err instanceof Error ? err.message : String(err || '');
+  if (msg.toLowerCase().includes('permission') || msg.toLowerCase().includes('missing or insufficient')) {
+    return 'Không có quyền truy cập phòng trên Firestore. Vui lòng thử lại sau ít giây.';
+  }
+  if (msg.toLowerCase().includes('offline') || msg.toLowerCase().includes('network')) {
+    return 'Mất kết nối mạng. Vui lòng kiểm tra đường truyền internet.';
+  }
+  return fallback;
 }
 
 export function useOnlineGame({
@@ -106,16 +205,13 @@ export function useOnlineGame({
   const [role, setRole] = useState<PlayerRole | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const wsRef = useRef<WebSocket | null>(null);
   const tokenRef = useRef<string>(getOrCreatePlayerToken());
   const seqRef = useRef<number>(0);
   const activeRoomIdRef = useRef<string | null>(null);
-  const pendingActionRef = useRef<Record<string, unknown> | null>(null);
+  const roleRef = useRef<PlayerRole | null>(null);
+  const unsubRef = useRef<Unsubscribe | null>(null);
+  const heartbeatRef = useRef<number | null>(null);
   const autoJoinHandledRef = useRef<boolean>(false);
-  const reconnectAttemptRef = useRef<number>(0);
-  const reconnectTimerRef = useRef<number | null>(null);
-  const pingTimerRef = useRef<number | null>(null);
-  const intentionalCloseRef = useRef<boolean>(false);
 
   const onSyncStateRef = useRef(onSyncState);
   const onRemoteMoveRef = useRef(onRemoteMove);
@@ -133,7 +229,10 @@ export function useOnlineGame({
     playerNameRef.current = playerName;
   }, [playerName]);
 
-  // Update default name if auth profile loads and user hasn't customized it
+  useEffect(() => {
+    roleRef.current = role;
+  }, [role]);
+
   useEffect(() => {
     if (defaultName !== 'Khách' && playerNameRef.current === 'Khách') {
       setPlayerNameState(defaultName);
@@ -150,38 +249,187 @@ export function useOnlineGame({
     }
   }, []);
 
-  const rawSend = useCallback((payload: Record<string, unknown>) => {
-    const ws = wsRef.current;
-    if (ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify(payload));
-      return true;
+  const stopRoomListeners = useCallback(() => {
+    if (unsubRef.current) {
+      unsubRef.current();
+      unsubRef.current = null;
     }
-    return false;
+    if (heartbeatRef.current) {
+      window.clearInterval(heartbeatRef.current);
+      heartbeatRef.current = null;
+    }
   }, []);
 
-  // Connect & maintain WebSocket lifecycle when `enabled` is true
+  const subscribeToRoom = useCallback(
+    (roomId: string) => {
+      stopRoomListeners();
+      activeRoomIdRef.current = roomId;
+      updateRoomUrl(game, roomId);
+
+      const roomRef = doc(db, ROOM_COLLECTION, roomId);
+      unsubRef.current = onSnapshot(
+        roomRef,
+        (snap) => {
+          if (!snap.exists()) {
+            setError(`Phòng "${roomId}" không còn tồn tại.`);
+            setRoom(null);
+            setRole(null);
+            activeRoomIdRef.current = null;
+            stopRoomListeners();
+            return;
+          }
+          const data = snap.data() as FirestoreRoomDoc;
+          const nextRole = resolveRole(data, tokenRef.current);
+          const nextRoom = toSnapshot(data);
+          const prevSeq = seqRef.current;
+
+          setRole(nextRole);
+          setRoom(nextRoom);
+          setStatus('connected');
+          setError(null);
+
+          if (data.seq === prevSeq + 1 && !data.resetBy && nextRoom.moves.length > 0) {
+            const latestMove = nextRoom.moves[nextRoom.moves.length - 1];
+            const by: 'p1' | 'p2' = data.turn === 'p1' ? 'p2' : 'p1';
+            seqRef.current = data.seq;
+            onRemoteMoveRef.current(latestMove, data.seq, data.turn, by);
+          } else {
+            seqRef.current = data.seq;
+            onSyncStateRef.current(nextRoom, data.resetBy || undefined);
+          }
+        },
+        (err) => {
+          setStatus('error');
+          setError(formatFirestoreError(err, 'Không thể đồng bộ trạng thái phòng.'));
+        }
+      );
+
+      // Gentle presence heartbeat only while tab is visible (every 30s)
+      heartbeatRef.current = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        const r = roleRef.current;
+        if (!activeRoomIdRef.current || (r !== 'p1' && r !== 'p2')) return;
+        const now = Date.now();
+        const ref = doc(db, ROOM_COLLECTION, activeRoomIdRef.current);
+        updateDoc(
+          ref,
+          r === 'p1'
+            ? { p1ActiveAt: now, updatedAt: now }
+            : { p2ActiveAt: now, updatedAt: now }
+        ).catch(() => {
+          // Non-critical heartbeat write
+        });
+      }, 30000);
+    },
+    [game, stopRoomListeners]
+  );
+
+  const createRoom = useCallback(async () => {
+    setError(null);
+    setStatus('connecting');
+    const name = (playerNameRef.current.trim() || 'Khách').slice(0, 28);
+    const token = tokenRef.current;
+    const now = Date.now();
+
+    try {
+      let roomId = makeRoomCode();
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const ref = doc(db, ROOM_COLLECTION, roomId);
+        const existing = await getDoc(ref);
+        if (!existing.exists()) break;
+        roomId = makeRoomCode();
+      }
+
+      const payload: FirestoreRoomDoc = {
+        id: roomId,
+        game,
+        turn: 'p1',
+        seq: 0,
+        movesJson: '[]',
+        chatJson: '[]',
+        p1Token: token,
+        p1Name: name,
+        p1ActiveAt: now,
+        p2Token: null,
+        p2Name: null,
+        p2ActiveAt: null,
+        resetBy: null,
+        updatedAt: now,
+      };
+
+      await setDoc(doc(db, ROOM_COLLECTION, roomId), payload);
+      seqRef.current = -1; // Force full sync on first snapshot
+      subscribeToRoom(roomId);
+    } catch (err) {
+      setStatus('error');
+      setError(formatFirestoreError(err, 'Không thể tạo phòng mới. Vui lòng thử lại.'));
+    }
+  }, [game, subscribeToRoom]);
+
+  const joinRoom = useCallback(
+    async (code: string) => {
+      const roomId = code.trim().toUpperCase();
+      if (!/^[A-Z0-9]{4,10}$/.test(roomId)) {
+        setError('Mã phòng không hợp lệ (chỉ gồm chữ và số, 4–10 ký tự).');
+        return;
+      }
+
+      setError(null);
+      setStatus('connecting');
+      const name = (playerNameRef.current.trim() || 'Khách').slice(0, 28);
+      const token = tokenRef.current;
+      const now = Date.now();
+      const roomRef = doc(db, ROOM_COLLECTION, roomId);
+
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(roomRef);
+          if (!snap.exists()) {
+            throw new Error(`NOT_FOUND:${roomId}`);
+          }
+          const data = snap.data() as FirestoreRoomDoc;
+          if (data.game !== game) {
+            throw new Error(`WRONG_GAME:${data.game}`);
+          }
+
+          if (data.p1Token === token) {
+            tx.update(roomRef, { p1Name: name, p1ActiveAt: now, updatedAt: now });
+          } else if (data.p2Token === token) {
+            tx.update(roomRef, { p2Name: name, p2ActiveAt: now, updatedAt: now });
+          } else if (!data.p1Token) {
+            tx.update(roomRef, { p1Token: token, p1Name: name, p1ActiveAt: now, updatedAt: now });
+          } else if (!data.p2Token) {
+            tx.update(roomRef, { p2Token: token, p2Name: name, p2ActiveAt: now, updatedAt: now });
+          }
+          // Otherwise join as spectator (no write needed)
+        });
+
+        seqRef.current = -1; // Force full sync on first snapshot
+        subscribeToRoom(roomId);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (msg.startsWith('NOT_FOUND:')) {
+          setStatus('connected');
+          setError(`Không tìm thấy phòng "${roomId}".`);
+          return;
+        }
+        if (msg.startsWith('WRONG_GAME:')) {
+          const target = msg.split(':')[1]?.toUpperCase() || '';
+          setStatus('connected');
+          setError(`Mã phòng này thuộc game ${target}.`);
+          return;
+        }
+        setStatus('error');
+        setError(formatFirestoreError(err, 'Không thể vào phòng. Vui lòng thử lại.'));
+      }
+    },
+    [game, subscribeToRoom]
+  );
+
+  // Lifecycle when online mode is toggled on/off
   useEffect(() => {
     if (!enabled) {
-      intentionalCloseRef.current = true;
-      if (reconnectTimerRef.current) {
-        window.clearTimeout(reconnectTimerRef.current);
-        reconnectTimerRef.current = null;
-      }
-      if (pingTimerRef.current) {
-        window.clearInterval(pingTimerRef.current);
-        pingTimerRef.current = null;
-      }
-      if (wsRef.current) {
-        if (activeRoomIdRef.current && wsRef.current.readyState === WebSocket.OPEN) {
-          try {
-            wsRef.current.send(JSON.stringify({ type: 'room:leave' }));
-          } catch {
-            // Ignore
-          }
-        }
-        wsRef.current.close();
-        wsRef.current = null;
-      }
+      stopRoomListeners();
       activeRoomIdRef.current = null;
       seqRef.current = 0;
       setRoom(null);
@@ -191,277 +439,160 @@ export function useOnlineGame({
       return;
     }
 
-    intentionalCloseRef.current = false;
-
-    const connect = (isRetry = false) => {
-      if (intentionalCloseRef.current) return;
-      setStatus(isRetry ? 'reconnecting' : 'connecting');
-
-      let ws: WebSocket;
-      try {
-        ws = new WebSocket(getWsUrl());
-      } catch {
-        setStatus('error');
-        setError('Không thể khởi tạo kết nối WebSocket.');
-        return;
+    setStatus('connected');
+    if (!autoJoinHandledRef.current) {
+      const urlRoom = getInitialRoomCodeFromUrl();
+      if (urlRoom) {
+        autoJoinHandledRef.current = true;
+        void joinRoom(urlRoom);
       }
-
-      wsRef.current = ws;
-
-      ws.onopen = () => {
-        if (intentionalCloseRef.current) {
-          ws.close();
-          return;
-        }
-        reconnectAttemptRef.current = 0;
-        setStatus('connected');
-        setError(null);
-
-        // Start heartbeat ping every 25s
-        if (pingTimerRef.current) window.clearInterval(pingTimerRef.current);
-        pingTimerRef.current = window.setInterval(() => {
-          if (ws.readyState === WebSocket.OPEN) {
-            ws.send(JSON.stringify({ type: 'ping' }));
-          }
-        }, 25000);
-
-        // Rejoin active room after reconnect
-        if (activeRoomIdRef.current) {
-          ws.send(
-            JSON.stringify({
-              type: 'room:join',
-              roomId: activeRoomIdRef.current,
-              game,
-              name: playerNameRef.current.trim() || 'Khách',
-              token: tokenRef.current,
-            })
-          );
-          return;
-        }
-
-        // Flush any queued create/join action
-        if (pendingActionRef.current) {
-          ws.send(JSON.stringify(pendingActionRef.current));
-          pendingActionRef.current = null;
-          return;
-        }
-
-        // Auto-join from URL ?room=CODE once
-        if (!autoJoinHandledRef.current) {
-          const urlRoom = getInitialRoomCodeFromUrl();
-          if (urlRoom) {
-            autoJoinHandledRef.current = true;
-            ws.send(
-              JSON.stringify({
-                type: 'room:join',
-                roomId: urlRoom,
-                game,
-                name: playerNameRef.current.trim() || 'Khách',
-                token: tokenRef.current,
-              })
-            );
-          }
-        }
-      };
-
-      ws.onmessage = (event) => {
-        let msg: Record<string, unknown>;
-        try {
-          msg = JSON.parse(String(event.data));
-        } catch {
-          return;
-        }
-
-        const type = String(msg.type || '');
-        if (type === 'pong') return;
-
-        if (type === 'room:error') {
-          setError(String(msg.message || 'Có lỗi xảy ra với phòng chơi.'));
-          return;
-        }
-
-        if (type === 'room:joined') {
-          const nextRoom = msg.room as OnlineRoomSnapshot;
-          const nextRole = msg.role as PlayerRole;
-          const nextToken = typeof msg.token === 'string' ? msg.token : tokenRef.current;
-
-          tokenRef.current = nextToken;
-          try {
-            window.sessionStorage.setItem(TOKEN_STORAGE_KEY, nextToken);
-          } catch {
-            // Ignore
-          }
-
-          activeRoomIdRef.current = nextRoom.id;
-          seqRef.current = nextRoom.seq;
-          setRoom(nextRoom);
-          setRole(nextRole);
-          setError(null);
-          onSyncStateRef.current(nextRoom);
-
-          // Update URL quietly so refresh keeps player in same room
-          try {
-            const url = new URL(window.location.href);
-            url.searchParams.set('play', game);
-            url.searchParams.set('room', nextRoom.id);
-            window.history.replaceState({}, '', url.toString());
-          } catch {
-            // Ignore
-          }
-          return;
-        }
-
-        if (type === 'room:state') {
-          const nextRoom = msg.room as OnlineRoomSnapshot;
-          const resetBy = msg.resetBy as 'p1' | 'p2' | undefined;
-          seqRef.current = nextRoom.seq;
-          setRoom(nextRoom);
-          // Only trigger full board sync when reset or seq/moves diverged
-          onSyncStateRef.current(nextRoom, resetBy);
-          return;
-        }
-
-        if (type === 'game:moved') {
-          const seq = Number(msg.seq);
-          const turn = msg.turn as 'p1' | 'p2';
-          const by = msg.by as 'p1' | 'p2';
-          const move = msg.move;
-          if (Number.isFinite(seq)) seqRef.current = seq;
-          setRoom((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  seq: Number.isFinite(seq) ? seq : prev.seq + 1,
-                  turn,
-                  moves: [...prev.moves, move],
-                }
-              : prev
-          );
-          onRemoteMoveRef.current(move, seq, turn, by);
-          return;
-        }
-
-        if (type === 'game:chat') {
-          const item = msg.item as OnlineChatItem;
-          setRoom((prev) =>
-            prev ? { ...prev, chat: [...prev.chat.slice(-19), item] } : prev
-          );
-        }
-      };
-
-      ws.onerror = () => {
-        setError('Mất kết nối máy chủ trò chơi.');
-      };
-
-      ws.onclose = () => {
-        if (pingTimerRef.current) {
-          window.clearInterval(pingTimerRef.current);
-          pingTimerRef.current = null;
-        }
-        if (intentionalCloseRef.current) return;
-        const attempt = Math.min(reconnectAttemptRef.current + 1, 5);
-        reconnectAttemptRef.current = attempt;
-        const delay = Math.min(1000 * Math.pow(1.6, attempt - 1), 6000);
-        setStatus('reconnecting');
-        reconnectTimerRef.current = window.setTimeout(() => connect(true), delay);
-      };
-    };
-
-    connect(false);
+    }
 
     return () => {
-      intentionalCloseRef.current = true;
-      if (reconnectTimerRef.current) {
-        window.clearTimeout(reconnectTimerRef.current);
-        reconnectTimerRef.current = null;
-      }
-      if (pingTimerRef.current) {
-        window.clearInterval(pingTimerRef.current);
-        pingTimerRef.current = null;
-      }
-      if (wsRef.current) {
-        wsRef.current.close();
-        wsRef.current = null;
-      }
+      stopRoomListeners();
     };
-  }, [enabled, game]);
-
-  const createRoom = useCallback(() => {
-    setError(null);
-    const payload = {
-      type: 'room:create',
-      game,
-      name: playerNameRef.current.trim() || 'Khách',
-      token: tokenRef.current,
-    };
-    if (!rawSend(payload)) {
-      pendingActionRef.current = payload;
-    }
-  }, [game, rawSend]);
-
-  const joinRoom = useCallback(
-    (code: string) => {
-      const cleaned = code.trim().toUpperCase();
-      if (!cleaned) {
-        setError('Vui lòng nhập mã phòng.');
-        return;
-      }
-      setError(null);
-      const payload = {
-        type: 'room:join',
-        roomId: cleaned,
-        game,
-        name: playerNameRef.current.trim() || 'Khách',
-        token: tokenRef.current,
-      };
-      if (!rawSend(payload)) {
-        pendingActionRef.current = payload;
-      }
-    },
-    [game, rawSend]
-  );
+  }, [enabled, joinRoom, stopRoomListeners]);
 
   const leaveRoom = useCallback(() => {
-    rawSend({ type: 'room:leave' });
+    const currentId = activeRoomIdRef.current;
+    const currentRole = roleRef.current;
+    stopRoomListeners();
     activeRoomIdRef.current = null;
     seqRef.current = 0;
     setRoom(null);
     setRole(null);
     setError(null);
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.delete('room');
-      window.history.replaceState({}, '', url.toString());
-    } catch {
-      // Ignore
-    }
-  }, [rawSend]);
+    setStatus(enabled ? 'connected' : 'idle');
+    updateRoomUrl(game, null);
 
-  const sendMove = useCallback(
-    (move: unknown) => {
-      if (!activeRoomIdRef.current) return false;
-      return rawSend({
-        type: 'game:move',
-        move,
-        seq: seqRef.current,
+    if (currentId && (currentRole === 'p1' || currentRole === 'p2')) {
+      const now = Date.now();
+      const ref = doc(db, ROOM_COLLECTION, currentId);
+      updateDoc(
+        ref,
+        currentRole === 'p1'
+          ? { p1ActiveAt: 0, updatedAt: now }
+          : { p2ActiveAt: 0, updatedAt: now }
+      ).catch(() => {
+        // Ignore cleanup error
       });
-    },
-    [rawSend]
-  );
+    }
+  }, [enabled, game, stopRoomListeners]);
 
-  const sendReset = useCallback(() => {
-    if (!activeRoomIdRef.current) return false;
-    return rawSend({ type: 'game:reset' });
-  }, [rawSend]);
+  const sendMove = useCallback(async (move: unknown) => {
+    const roomId = activeRoomIdRef.current;
+    const token = tokenRef.current;
+    if (!roomId) return false;
+    const roomRef = doc(db, ROOM_COLLECTION, roomId);
+    const now = Date.now();
 
-  const sendChat = useCallback(
-    (text: string) => {
-      const cleaned = text.trim();
-      if (!activeRoomIdRef.current || !cleaned) return false;
-      return rawSend({ type: 'game:chat', text: cleaned });
-    },
-    [rawSend]
-  );
+    try {
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(roomRef);
+        if (!snap.exists()) return;
+        const data = snap.data() as FirestoreRoomDoc;
+        const myRole = resolveRole(data, token);
+        if (myRole !== 'p1' && myRole !== 'p2') {
+          throw new Error('SPECTATOR');
+        }
+        if (data.turn !== myRole) {
+          throw new Error('NOT_YOUR_TURN');
+        }
+        if (!data.p1Token || !data.p2Token) {
+          throw new Error('WAITING_OPPONENT');
+        }
+
+        const moves = safeParseArray<unknown>(data.movesJson);
+        moves.push(move);
+        const movesJson = JSON.stringify(moves);
+        if (movesJson.length > 59000) {
+          throw new Error('ROOM_FULL');
+        }
+
+        tx.update(roomRef, {
+          movesJson,
+          seq: data.seq + 1,
+          turn: data.turn === 'p1' ? 'p2' : 'p1',
+          resetBy: null,
+          updatedAt: now,
+          ...(myRole === 'p1' ? { p1ActiveAt: now } : { p2ActiveAt: now }),
+        });
+      });
+      return true;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (msg === 'NOT_YOUR_TURN') setError('Chưa đến lượt của bạn!');
+      else if (msg === 'WAITING_OPPONENT') setError('Đang chờ đối thủ vào phòng...');
+      else if (msg === 'SPECTATOR') setError('Bạn đang ở chế độ khán giả.');
+      else if (msg === 'ROOM_FULL') setError('Ván đấu đã quá dài, hãy bấm Ván mới.');
+      else setError(formatFirestoreError(err, 'Không thể gửi nước đi. Vui lòng thử lại.'));
+      return false;
+    }
+  }, []);
+
+  const sendReset = useCallback(async () => {
+    const roomId = activeRoomIdRef.current;
+    const token = tokenRef.current;
+    if (!roomId) return false;
+    const roomRef = doc(db, ROOM_COLLECTION, roomId);
+    const now = Date.now();
+
+    try {
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(roomRef);
+        if (!snap.exists()) return;
+        const data = snap.data() as FirestoreRoomDoc;
+        const myRole = resolveRole(data, token);
+        if (myRole !== 'p1' && myRole !== 'p2') return;
+        tx.update(roomRef, {
+          movesJson: '[]',
+          turn: 'p1',
+          seq: data.seq + 1,
+          resetBy: myRole,
+          updatedAt: now,
+        });
+      });
+      return true;
+    } catch (err) {
+      setError(formatFirestoreError(err, 'Không thể tạo ván mới.'));
+      return false;
+    }
+  }, []);
+
+  const sendChat = useCallback(async (text: string) => {
+    const roomId = activeRoomIdRef.current;
+    const cleaned = text.trim().slice(0, 140);
+    if (!roomId || !cleaned) return false;
+    const roomRef = doc(db, ROOM_COLLECTION, roomId);
+    const now = Date.now();
+    const token = tokenRef.current;
+    const senderName = (playerNameRef.current.trim() || 'Khách').slice(0, 28);
+
+    try {
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(roomRef);
+        if (!snap.exists()) return;
+        const data = snap.data() as FirestoreRoomDoc;
+        const chat = safeParseArray<OnlineChatItem>(data.chatJson);
+        const item: OnlineChatItem = {
+          id: makeFallbackToken(),
+          role: resolveRole(data, token),
+          name: senderName,
+          text: cleaned,
+          at: now,
+        };
+        const nextChat = [...chat.slice(-19), item];
+        tx.update(roomRef, {
+          chatJson: JSON.stringify(nextChat),
+          updatedAt: now,
+        });
+      });
+      return true;
+    } catch (err) {
+      setError(formatFirestoreError(err, 'Không thể gửi tin nhắn.'));
+      return false;
+    }
+  }, []);
 
   const inviteUrl = useMemo(() => {
     if (!room) return '';

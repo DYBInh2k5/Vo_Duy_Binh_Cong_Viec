@@ -106,6 +106,28 @@ service cloud.firestore {
              data.referrer is string && data.referrer.size() <= 3000;
     }
 
+    function isValidRoomId(roomId) {
+      return roomId is string && roomId.matches('^[A-Z0-9]{4,10}$');
+    }
+
+    function isValidGameRoom(data) {
+      return data.keys().hasAll(['id', 'game', 'turn', 'seq', 'movesJson', 'chatJson', 'updatedAt']) &&
+             data.id is string && data.id.matches('^[A-Z0-9]{4,10}$') &&
+             data.game is string && data.game in ['chess', 'xiangqi', 'caro'] &&
+             data.turn is string && data.turn in ['p1', 'p2'] &&
+             data.seq is number && data.seq >= 0 &&
+             data.movesJson is string && data.movesJson.size() <= 60000 &&
+             data.chatJson is string && data.chatJson.size() <= 20000 &&
+             data.updatedAt is number &&
+             (!('p1Token' in data) || data.p1Token == null || (data.p1Token is string && data.p1Token.size() <= 80)) &&
+             (!('p1Name' in data) || data.p1Name == null || (data.p1Name is string && data.p1Name.size() <= 40)) &&
+             (!('p1ActiveAt' in data) || data.p1ActiveAt == null || data.p1ActiveAt is number) &&
+             (!('p2Token' in data) || data.p2Token == null || (data.p2Token is string && data.p2Token.size() <= 80)) &&
+             (!('p2Name' in data) || data.p2Name == null || (data.p2Name is string && data.p2Name.size() <= 40)) &&
+             (!('p2ActiveAt' in data) || data.p2ActiveAt == null || data.p2ActiveAt is number) &&
+             (!('resetBy' in data) || data.resetBy == null || (data.resetBy is string && data.resetBy.size() <= 8));
+    }
+
     // --- Collections ---
 
     match /system_logs/{logId} {
@@ -173,6 +195,14 @@ service cloud.firestore {
       match /chats/{chatId} {
         allow read, write: if isOwner(userId) || isAdmin();
       }
+    }
+
+    match /game_rooms/{roomId} {
+      allow get: if isValidRoomId(roomId);
+      allow list: if false;
+      allow create: if isValidRoomId(roomId) && isValidGameRoom(incoming()) && incoming().id == roomId;
+      allow update: if isValidRoomId(roomId) && isValidGameRoom(incoming()) && incoming().id == existing().id && incoming().game == existing().game;
+      allow delete: if isAdmin();
     }
   }
 }

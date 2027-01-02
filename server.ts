@@ -5,7 +5,7 @@ import nodemailer from "nodemailer";
 import { fileURLToPath } from "url";
 import http from "http";
 import { WebSocketServer } from "ws";
-import { setupGameWebSocketServer } from "./src/server/gameRooms";
+import { setupGameWebSocketServer } from "./src/server/gameRooms.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

@@ -164,6 +164,28 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "userId", "messages"]
+    },
+    "GameRoom": {
+      "title": "Online Game Room",
+      "description": "Real-time multiplayer board game room for Chess, Xiangqi, and Caro",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 4, "maxLength": 10, "pattern": "^[A-Z0-9]{4,10}$" },
+        "game": { "type": "string", "enum": ["chess", "xiangqi", "caro"] },
+        "turn": { "type": "string", "enum": ["p1", "p2"] },
+        "seq": { "type": "number" },
+        "movesJson": { "type": "string", "maxLength": 60000 },
+        "chatJson": { "type": "string", "maxLength": 20000 },
+        "p1Token": { "type": "string", "maxLength": 80 },
+        "p1Name": { "type": "string", "maxLength": 40 },
+        "p1ActiveAt": { "type": "number" },
+        "p2Token": { "type": "string", "maxLength": 80 },
+        "p2Name": { "type": "string", "maxLength": 40 },
+        "p2ActiveAt": { "type": "number" },
+        "resetBy": { "type": "string", "maxLength": 8 },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "game", "turn", "seq", "movesJson", "chatJson", "updatedAt"]
     }
   },
   "firestore": {
@@ -218,6 +240,10 @@
     "/users/{userId}/chats/{chatId}": {
       "schema": "UserChatSession",
       "description": "User multi-turn conversation logs"
+    },
+    "/game_rooms/{roomId}": {
+      "schema": "GameRoom",
+      "description": "Real-time multiplayer board game rooms for Chess, Xiangqi, and Caro"
     }
   }
 }
