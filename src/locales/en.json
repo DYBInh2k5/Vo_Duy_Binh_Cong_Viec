@@ -22,6 +22,9 @@
     "dashboard": "Dashboard",
     "guestbook": "Guestbook",
     "rubik": "Rubik's Cube",
+    "games": "Games Arcade",
+    "chess": "Chess",
+    "xiangqi": "Xiangqi",
     "contact": "Contact",
     "blog": "Blog",
     "admin": "Admin"

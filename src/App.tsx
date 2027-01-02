@@ -32,6 +32,7 @@ const Admin = React.lazy(() => import('./pages/Admin'));
 const Dashboard = React.lazy(() => import('./pages/Dashboard'));
 const Guestbook = React.lazy(() => import('./pages/Guestbook'));
 const Rubik = React.lazy(() => import('./pages/Rubik'));
+const GamesLab = React.lazy(() => import('./pages/GamesLab'));
 const ProjectDetail = React.lazy(() => import('./pages/ProjectDetail'));
 const NeuralLab = React.lazy(() => import('./pages/NeuralLab'));
 const RecruiterCV = React.lazy(() => import('./pages/RecruiterCV'));
@@ -94,6 +95,7 @@ const AppRoutes: React.FC = () => {
           <Route path="/blog/:id" element={<BlogPost />} />
           <Route path="/guestbook" element={<Guestbook />} />
           <Route path="/rubik" element={<Rubik />} />
+          <Route path="/games" element={<GamesLab />} />
           <Route path="/neurallab" element={<NeuralLab />} />
           <Route path="/cv" element={<RecruiterCV />} />
           <Route path="/drive" element={<GoogleDrive />} />

@@ -5,6 +5,7 @@ import nodemailer from "nodemailer";
 import { fileURLToPath } from "url";
 import http from "http";
 import { WebSocketServer } from "ws";
+import { setupGameWebSocketServer } from "./src/server/gameRooms";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -899,9 +900,24 @@ async function startServer() {
     }
   });
 
-  // Create combined HTTP / WebSocket Server
+  // Create combined HTTP / WebSocket Server (/live & /ws/games)
   const server = http.createServer(app);
-  const wss = new WebSocketServer({ server, path: "/live" });
+  const wss = new WebSocketServer({ noServer: true });
+  const gameWss = new WebSocketServer({ noServer: true });
+  setupGameWebSocketServer(gameWss);
+
+  server.on("upgrade", (request, socket, head) => {
+    const pathname = (request.url || "").split("?")[0];
+    if (pathname === "/live") {
+      wss.handleUpgrade(request, socket, head, (ws) => {
+        wss.emit("connection", ws, request);
+      });
+    } else if (pathname === "/ws/games") {
+      gameWss.handleUpgrade(request, socket, head, (ws) => {
+        gameWss.emit("connection", ws, request);
+      });
+    }
+  });
 
   wss.on("connection", async (ws) => {
     console.log("Client connected to Neural Live Protocol WebSocket.");

@@ -121,6 +121,30 @@ export const CommandPalette: React.FC = () => {
       icon: <Sparkles size={14} className="text-bauhaus-yellow" />
     },
     {
+      id: 'nav-games',
+      category: 'INTERACTIVE GAMES & LABS',
+      title: 'Games Arcade Hub [Phòng Game 8 Trò]',
+      description: 'Chess, Xiangqi, Caro 15x15, Tetris, Snake, 2048, Minesweeper, Memory',
+      action: () => navigate('/games'),
+      icon: <Play size={14} className="text-bauhaus-red" />
+    },
+    {
+      id: 'nav-chess',
+      category: 'INTERACTIVE GAMES & LABS',
+      title: 'Cờ Vua (Chess) — AI / 2P',
+      description: 'Full legal Chess rules with Minimax AI & local 2-player mode',
+      action: () => navigate('/games?play=chess'),
+      icon: <Play size={14} className="text-bauhaus-blue" />
+    },
+    {
+      id: 'nav-xiangqi',
+      category: 'INTERACTIVE GAMES & LABS',
+      title: 'Cờ Tướng (Xiangqi) — AI / 2P',
+      description: '9x10 Chinese Chess with river, palaces, cannon jump & AI',
+      action: () => navigate('/games?play=xiangqi'),
+      icon: <Play size={14} className="text-bauhaus-red" />
+    },
+    {
       id: 'nav-projects',
       category: 'COLLECTIONS & LOGS',
       title: '3. Built Works Matrix [Danh Sách Dự Án]',

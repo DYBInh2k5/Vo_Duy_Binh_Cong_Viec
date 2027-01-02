@@ -112,9 +112,12 @@ const Navbar: React.FC = () => {
         {
           heading: 'INTERACTIVE',
           links: [
+            { name: t('nav.games') || 'Games Arcade', path: '/games', badge: '8' },
+            { name: t('nav.chess') || 'Chess', path: '/games?play=chess', badge: 'PVP' },
+            { name: t('nav.xiangqi') || 'Xiangqi', path: '/games?play=xiangqi', badge: 'PVP' },
+            { name: t('nav.rubik'), path: '/rubik', badge: '3D' },
             { name: t('nav.dashboard'), path: '/dashboard', badge: 'STAT' },
             { name: t('nav.guestbook'), path: '/guestbook' },
-            { name: t('nav.rubik'), path: '/rubik', badge: '3D' },
             { name: t('nav.playground'), path: '/playground' }
           ]
         }
